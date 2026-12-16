@@ -7,10 +7,23 @@ partial class MainForm
     private Button btnSend = null!;
     private Button btnCancel = null!;
     private Button btnClear = null!;
+    private Button btnOptions = null!;
+    private ContextMenuStrip optionsMenu = null!;
+    private ToolStripMenuItem settingsItem = null!;
+    private ToolStripMenuItem saveItem = null!;
+    private ToolStripMenuItem loadItem = null!;
+    private ToolStripMenuItem deleteSavedItem = null!;
     private Label lblModel = null!;
     private Label lblStatus = null!;
     private Label lblCharacterCount = null!;
     private ProgressBar progressResponse = null!;
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+            optionsMenu?.Dispose();
+        base.Dispose(disposing);
+    }
 
     private void InitializeComponent()
     {
@@ -29,6 +42,13 @@ partial class MainForm
         btnSend = new Button();
         btnCancel = new Button();
         btnClear = new Button();
+        btnOptions = new Button();
+        optionsMenu = new ContextMenuStrip();
+        settingsItem = new ToolStripMenuItem("Model and system prompt…", null, settings_Click);
+        saveItem = new ToolStripMenuItem("Save local copy…", null, save_Click);
+        loadItem = new ToolStripMenuItem("Load saved copy…", null, load_Click);
+        deleteSavedItem = new ToolStripMenuItem("Delete saved copy…", null, deleteSaved_Click);
+        optionsMenu.Items.AddRange(new ToolStripItem[] { settingsItem, new ToolStripSeparator(), saveItem, loadItem, deleteSavedItem });
         lblModel = new Label();
         lblStatus = new Label();
         lblCharacterCount = new Label();
@@ -61,9 +81,10 @@ partial class MainForm
 
         header.Dock = DockStyle.Fill;
         header.Margin = new Padding(0, 0, 0, 12);
-        header.ColumnCount = 2;
+        header.ColumnCount = 3;
         header.RowCount = 2;
         header.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        header.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 104F));
         header.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 164F));
         header.RowStyles.Add(new RowStyle(SizeType.Percent, 60F));
         header.RowStyles.Add(new RowStyle(SizeType.Percent, 40F));
@@ -96,7 +117,21 @@ partial class MainForm
 
         header.Controls.Add(heading, 0, 0);
         header.Controls.Add(lblModel, 0, 1);
-        header.Controls.Add(btnClear, 1, 0);
+        btnOptions.Text = "Options";
+        btnOptions.AccessibleName = "Conversation options";
+        btnOptions.Dock = DockStyle.Fill;
+        btnOptions.Margin = new Padding(6, 12, 0, 12);
+        btnOptions.BackColor = Color.White;
+        btnOptions.ForeColor = dark;
+        btnOptions.FlatStyle = FlatStyle.Flat;
+        btnOptions.FlatAppearance.BorderColor = Color.FromArgb(190, 202, 214);
+        btnOptions.Enabled = false;
+        btnOptions.TabIndex = 2;
+        btnOptions.Click += btnOptions_Click;
+
+        header.Controls.Add(btnOptions, 1, 0);
+        header.SetRowSpan(btnOptions, 2);
+        header.Controls.Add(btnClear, 2, 0);
         header.SetRowSpan(btnClear, 2);
 
         transcriptFrame.Dock = DockStyle.Fill;

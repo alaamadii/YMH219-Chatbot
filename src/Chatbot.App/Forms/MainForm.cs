@@ -17,7 +17,6 @@ public partial class MainForm : Form
     public MainForm(ChatSession session) : this()
     {
         _session = session ?? throw new ArgumentNullException(nameof(session));
-        lblModel.Text = $"Local model: {session.Model}  |  Ollama localhost:11434";
         RenderConversation();
         ApplyState();
     }
@@ -92,6 +91,89 @@ public partial class MainForm : Form
             txtMessage.Focus();
     }
 
+    private void btnOptions_Click(object? sender, EventArgs e)
+    {
+        if (_session is not null && !_session.IsBusy && !_session.IsClosing)
+            optionsMenu.Show(btnOptions, new Point(0, btnOptions.Height));
+    }
+
+    private async void settings_Click(object? sender, EventArgs e)
+    {
+        if (_session is null || !_session.CanConfigure)
+            return;
+
+        var refresh = _session.RefreshModelsAsync();
+        ApplyState();
+        var result = await refresh;
+        if (!CompleteOptionOperation() || result is null || result.Error == ChatError.Cancelled)
+            return;
+
+        using var dialog = new SettingsDialog(_session.Model, _session.SystemPrompt, result);
+        if (dialog.ShowDialog(this) != DialogResult.OK)
+            return;
+        if (dialog.Model == _session.Model && dialog.SystemPrompt == _session.SystemPrompt)
+            return;
+
+        if ((_session.Messages.Count > 0 || _session.Draft.Length > 0) &&
+            !Confirm("Changing the model or prompt starts a new conversation and discards the current draft. Continue?", "New conversation"))
+            return;
+
+        _session.ApplySettings(dialog.Model, dialog.SystemPrompt);
+        RenderConversation();
+        ApplyState();
+    }
+
+    private async void save_Click(object? sender, EventArgs e)
+    {
+        if (_session is null || !_session.CanSave ||
+            !Confirm("Save committed messages, model and system prompt in one unencrypted JSON file under LocalAppData? This replaces any prior saved copy. Do not save sensitive text.", "Save local copy"))
+            return;
+        var operation = _session.SaveAsync();
+        ApplyState();
+        await operation;
+        CompleteOptionOperation();
+    }
+
+    private async void load_Click(object? sender, EventArgs e)
+    {
+        if (_session is null || !_session.CanLoad ||
+            !Confirm("Replace the current chat, draft, model and system prompt with the saved copy? Review loaded settings before sending.", "Load saved conversation"))
+            return;
+        var operation = _session.LoadAsync();
+        ApplyState();
+        await operation;
+        CompleteOptionOperation();
+    }
+
+    private async void deleteSaved_Click(object? sender, EventArgs e)
+    {
+        if (_session is null || !_session.CanDeleteSaved ||
+            !Confirm("Permanently remove the local saved copy? The current chat will not change.", "Delete saved copy"))
+            return;
+        var operation = _session.DeleteSavedAsync();
+        ApplyState();
+        await operation;
+        CompleteOptionOperation();
+    }
+
+    private bool Confirm(string text, string title) =>
+        MessageBox.Show(this, text, title, MessageBoxButtons.YesNo, MessageBoxIcon.Question,
+            MessageBoxDefaultButton.Button2) == DialogResult.Yes;
+
+    private bool CompleteOptionOperation()
+    {
+        if (IsDisposed || Disposing || _session is null)
+            return false;
+        if (_session.IsClosing)
+        {
+            Close();
+            return false;
+        }
+        RenderConversation();
+        ApplyState();
+        return true;
+    }
+
     protected override void OnShown(EventArgs e)
     {
         base.OnShown(e);
@@ -132,6 +214,12 @@ public partial class MainForm : Form
         btnSend.Enabled = _session.CanSend;
         btnCancel.Enabled = _session.CanCancel;
         btnClear.Enabled = _session.CanClear;
+        btnOptions.Enabled = !_session.IsBusy && !_session.IsClosing;
+        settingsItem.Enabled = _session.CanConfigure;
+        saveItem.Enabled = _session.CanSave;
+        loadItem.Enabled = _session.CanLoad;
+        deleteSavedItem.Enabled = _session.CanDeleteSaved;
+        lblModel.Text = $"Model: {_session.Model} | localhost:11434 | Prompt: {(_session.SystemPrompt is null ? "default" : "custom")}";
         lblCharacterCount.Text = $"{_session.Draft.Length:N0} / {MessageValidator.MaxUserMessageLength:N0}";
         lblStatus.Text = _session.StatusText;
         lblStatus.ForeColor = _session.StatusKind switch

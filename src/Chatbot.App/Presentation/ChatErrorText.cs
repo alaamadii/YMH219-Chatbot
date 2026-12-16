@@ -12,7 +12,7 @@ public static class ChatErrorText
         ChatError.Unreachable => "Cannot reach Ollama. Start the local server and try again.",
         ChatError.Timeout => "The reply timed out. Check Ollama or use a smaller local model, then retry.",
         ChatError.Cancelled => "Request cancelled. Your message is kept for retry.",
-        ChatError.ModelNotFound => "Model not installed. Run ollama pull qwen2.5:1.5b and try again.",
+        ChatError.ModelNotFound => "Model not installed. Run ollama pull for the selected tag, or choose an installed model.",
         ChatError.ProviderRejected => "Ollama rejected the request. Check the model, endpoint or conversation size and retry.",
         ChatError.InvalidResponse => "Ollama returned an incomplete or invalid reply. Try again or check its version.",
         _ => "Could not complete the request. Check Ollama and try again."
