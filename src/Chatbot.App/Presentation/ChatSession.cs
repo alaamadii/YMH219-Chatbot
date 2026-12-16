@@ -15,22 +15,28 @@ public enum ChatStatusKind
 /// Presentation state for one form. Invoke from its UI thread; awaits preserve that context.
 /// The conversation manager alone owns committed messages.
 /// </summary>
-public sealed class ChatSession
+public sealed partial class ChatSession
 {
     private readonly ConversationManager _manager;
     private CancellationTokenSource? _activeRequest;
     private bool _cancelRequested;
     private bool _clearRequested;
+    private bool _isSending;
+    private readonly IModelCatalog? _catalog;
+    private readonly IConversationStore? _store;
 
-    public ChatSession(ConversationManager manager, string model)
+    public ChatSession(ConversationManager manager, string model, IModelCatalog? catalog = null,
+        IConversationStore? store = null)
     {
         _manager = manager ?? throw new ArgumentNullException(nameof(manager));
         if (!MessageValidator.IsValidModel(model))
             throw new ArgumentException("A model is required.", nameof(model));
         Model = model.Trim();
+        _catalog = catalog;
+        _store = store;
     }
 
-    public string Model { get; }
+    public string Model { get; private set; }
     public string Draft { get; private set; } = string.Empty;
     public string? PendingText { get; private set; }
     public IReadOnlyList<ChatMessage> Messages => _manager.Current.Messages;
@@ -40,7 +46,7 @@ public sealed class ChatSession
     public bool IsClosing { get; private set; }
     public bool CanSend => !IsBusy && !IsClosing && MessageValidator.IsValidUserMessage(Draft);
     public bool CanCancel => IsBusy && !_cancelRequested && !_clearRequested && !IsClosing;
-    public bool CanClear => !IsClosing && !_clearRequested &&
+    public bool CanClear => !IsClosing && !_clearRequested && (!IsBusy || _isSending) &&
         (IsBusy || Draft.Length > 0 || Messages.Count > 0);
 
     public void UpdateDraft(string text)
@@ -57,6 +63,7 @@ public sealed class ChatSession
 
         var source = new CancellationTokenSource();
         _activeRequest = source;
+        _isSending = true;
         PendingText = Draft;
         SetStatus(ChatStatusKind.Working, "Waiting for Ollama to generate a reply…");
 
@@ -96,6 +103,7 @@ public sealed class ChatSession
         {
             PendingText = null;
             _activeRequest = null;
+            _isSending = false;
             _cancelRequested = false;
             _clearRequested = false;
             source.Dispose();
@@ -108,7 +116,7 @@ public sealed class ChatSession
             return;
 
         _cancelRequested = true;
-        SetStatus(ChatStatusKind.Working, "Cancelling request…");
+        SetStatus(ChatStatusKind.Working, "Cancelling operation…");
         SignalCancellation();
     }
 

@@ -39,3 +39,11 @@
 - Added Windows-targeted Chatbot.App.Tests to the solution, testing session state with synthetic IChatService, no model or UI automation.
 - Updated technical documents and user/manual acceptance instructions. No fabricated screenshot or model output.
 - Local Linux workspace has no .NET SDK/Windows GUI/Ollama; Phase 05 CI, human Windows/live model testing and authentic screenshots are outstanding.
+
+## Phase 05 verification and Phase 06 enhancements
+- Verified PR #5 merged at `b25e0862d0640001d24d6a69e3def71768f37f55` and [Windows CI 49742524390](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49742524390) succeeded.
+- Added validated archive/model contracts, idle manager export/restore, JSON local store and real tags catalog.
+- Added Options menu and settings dialog, explicit file confirmations, utility busy/cancellation and cleanup. No automatic persistence or endpoint changes.
+- Authored 31 new tests across Core, Infrastructure and App, using only synthetic content and temporary directories.
+- Local Linux workspace lacks .NET SDK, Ollama and Windows GUI; actual Phase 06 CI and live/manual results remain separate.
+- Next: focused quality gate and final submission, including authentic screenshots and student number.

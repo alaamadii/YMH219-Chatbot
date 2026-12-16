@@ -65,3 +65,6 @@ Deterministic HTTP-handler tests cover the real adapter and manager-to-HTTP cont
 
 ## Phase 05 composition
 `Program.Main` now creates one production client with `OllamaHttpClientFactory.Create()`, instantiates `OllamaChatService`, wraps it in Core `ConversationManager` and App `ChatSession`, and injects the session into `MainForm`. The App uses the fixed default model and local endpoint. Async close cancels active work before the client is normally disposed. Actual desktop/model behavior still requires manual verification.
+
+## Phase 06 model discovery
+`OllamaModelCatalog` calls official [GET /api/tags](https://docs.ollama.com/api/tags), checked during this phase, through the same loopback-only HttpClient. A successful response must have a models array with string name fields; names are filtered, deduplicated and sorted. Explicit remote metadata and obvious cloud suffixes are excluded, but tag discovery does not guarantee local-only inference or chat capability. Keep Ollama cloud disabled. A ten-second linked deadline covers headers and body. Empty list is a valid response, not invented models; transport, JSON, status and cancellation map to typed failure. Current model is retained if discovery fails. No model download or automatic send.

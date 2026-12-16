@@ -32,3 +32,6 @@ Recognized model-not-found JSON on HTTP 404 maps to `ModelNotFound`; a general 4
 - Clear waiting: the active request is cancelled and must settle before a new send; late replies are not committed.
 - Close waiting: normal close waits for active cancellation to unwind (the adapter has a finite deadline).
 - Text or sizing issues: record actual Windows/DPI, resize and report reproduction before claiming visual acceptance.
+
+## Phase 06 options
+Model list unavailable: start Ollama and reopen Options; current model remains unverified. If a reported tag rejects chat, choose a compatible downloaded model. Save/load uses one unencrypted slot in LocalAppData; missing or invalid files show safe feedback and leave current history intact. Delete saved copy is distinct from Clear. Archive files over 4 MiB are rejected; save a shorter conversation.

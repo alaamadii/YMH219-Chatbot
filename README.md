@@ -6,7 +6,7 @@
 **Repository:** https://github.com/alaamadii/YMH219-Chatbot
 
 ## Current status
-**Phase 05: WinForms chatbot UI.** Core and the real Ollama adapter passed prior Windows CI. The desktop application now composes the real service and implements transcript, message input, asynchronous sending, pending state, cancel, retry and clear. Phase 05 Windows CI is pending, and actual GUI/live model behavior must be verified on Windows.
+**Phase 06: Optional enhancements.** The real WinForms application, Core and Ollama adapter passed prior Windows CI. This branch adds explicit local save/load/delete, model discovery and custom system prompt. Phase 06 CI and actual Windows/live model verification are outstanding.
 
 ## Technology
 - C# / .NET 10; Windows Forms desktop application.
@@ -31,7 +31,7 @@ docs/
 ```
 
 ## Setup and run — Windows
-Install a stable **.NET 10 SDK** and a Windows Forms-capable Visual Studio environment. Phase 02–04 Windows CI verified restore, build and tests; Phase 05 verification and manual launch are separate:
+Install a stable **.NET 10 SDK** and a Windows Forms-capable Visual Studio environment. Phase 02–05 Windows CI verified restore, build and tests; Phase 06 verification and manual launch are separate:
 ```powershell
 git clone https://github.com/alaamadii/YMH219-Chatbot.git
 cd YMH219-Chatbot
@@ -70,14 +70,18 @@ Enter a non-sensitive study question, press Send, then ask a follow-up. For offl
 - Explicit clear confirmation, ordered committed context and friendly error status. Default model `qwen2.5:1.5b` at localhost:11434.
 - Real provider composition, not a scripted chatbot. Presentation state tests use synthetic fixtures only.
 
-## Optional scope
-Model selection, custom system prompt UI and file history remain deferred. See [UI design](docs/UI_DESIGN.md), [API integration](docs/API_INTEGRATION.md) and [Core contracts](docs/DATA_MODEL.md).
+## Optional enhancements
+- Options → Model and system prompt: fetch Ollama's reported local model names, select one and set an optional instruction (max 4,000 UTF-16 units). Changing either starts a new conversation after confirmation.
+- Options → Save local copy / Load saved copy / Delete saved copy: one versioned JSON archive under `%LocalAppData%/YMH219-Chatbot/conversation.json`. Save explicitly overwrites the previous slot; no automatic save or load. Draft/pending turns are excluded. The file is **unencrypted**: do not save sensitive text. Clear only affects current chat; delete saved copy separately.
+- Invalid or oversized archives do not replace current history. A restored model is not automatically verified; review loaded settings before sending.
+
+See [history contract](docs/CONVERSATION_STORAGE.md), [UI design](docs/UI_DESIGN.md), [API integration](docs/API_INTEGRATION.md) and [Core contracts](docs/DATA_MODEL.md).
 
 ## Screenshots
 The professor requires **at least two authentic screenshots of the working application**. Screenshots are not available yet and must not be substituted with mockups.
 
 ## Limitations
-No live LLM or Windows GUI execution has been verified. Core and HTTP adapter tests passed in Phase 03–04 CI; Phase 05 presentation tests await independent CI verification. Local inference depends on Ollama and installed model; there is no cloud billing or API key in the proposed default. Manual runtime acceptance and final screenshots are later milestones.
+No live LLM or Windows GUI execution has been verified. Core, HTTP and presentation tests passed in Phase 03–05 CI; Phase 06 enhancements await their own CI verification. Local inference depends on Ollama and installed model; there is no cloud billing or API key in the proposed default. Manual runtime acceptance and final screenshots are later milestones.
 
 ## Author
 Alaa Madi — Student number: **to be supplied and verified before final submission**.

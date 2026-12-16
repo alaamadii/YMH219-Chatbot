@@ -24,10 +24,10 @@ The selected tag must actually appear. The initial model pull requires internet;
 | OllamaOptions.DefaultModel | qwen2.5:1.5b; supplied by caller to SendAsync |
 | OllamaOptions.RequestTimeout | 3 minutes; positive, at most 1 hour |
 | Transport | Reusable client from OllamaHttpClientFactory, no proxy/redirect/cookies |
-| System prompt | Optional Core constructor argument; no settings UI yet |
+| System prompt | Optional custom instruction via Options, max 4,000 UTF-16 units |
 | History | Full committed turns, no silent truncation; provider context limit still applies |
 
-No credential or secret setting is required for the default local downloaded model. No remote URL or cloud support in this adapter. Model discovery via `GET /api/tags` is deferred; the manual command is not an implemented UI feature.
+No credential or secret setting is required for the default local downloaded model. No remote URL or cloud support in this adapter. Options → Model and system prompt uses GET /api/tags to list server-reported supported names.
 
 ## Manual real API smoke test (Windows PowerShell)
 Run only after checking cloud is disabled and the model is installed. Use non-sensitive demonstration text:
@@ -56,3 +56,6 @@ Record date, Windows and Ollama versions, tag, response time and whether the sec
 
 ## Phase 05 App wiring
 The application now uses `OllamaOptions.DefaultModel` and the default local endpoint in Program.Main. The fixed model is shown in the header; no runtime selector or remote endpoint configuration is exposed. Once the local service/model are ready, launch with `dotnet run --project src/Chatbot.App --configuration Release` and perform the real desktop checks in `USER_GUIDE.md`.
+
+## Phase 06
+The initial model remains qwen2.5:1.5b. Open Options to refresh the installed-model list; choose a reported model or retain the current model if unavailable. A reported tag may not support chat; provider errors remain recoverable. Names with obvious cloud suffixes or remote metadata are filtered, but this is not a substitute for disabling cloud features in Ollama. Changing model or prompt resets the current conversation after confirmation. No automatic pull or remote endpoint.

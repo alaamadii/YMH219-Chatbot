@@ -27,6 +27,8 @@ conversations/
 chat-history/
 chat_history.json
 conversation-history.json
+conversation.json
+.conversation-*.tmp
 *.log
 logs/
 # OS files

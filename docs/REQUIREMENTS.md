@@ -106,3 +106,15 @@ Phase 03 CI passed. Phase 04 tests are authored coverage, not live API evidence.
 | NFR-04 | Updated run/user guide | Student number and at least two authentic screenshots |
 
 Phase 04 CI succeeded. Phase 05 automated tests are authored; no manual acceptance case is marked passed yet.
+
+## Phase 06 traceability
+| Requirement | Code coverage | Remaining |
+|---|---|---|
+| FR-13 | System prompt setting; reset on change; role prepended to next request | Actual Windows/model demonstration |
+| FR-14 | Validated versioned one-slot JSON save/load/delete, archive tests and App state | Actual Windows file operations, restart and restore |
+| FR-15 | Real GET /api/tags discovery, selection restricted to reported/current tag, fake HTTP tests | Live installed list and selected model send |
+| FR-16 | Existing confirmed clear; separate saved-copy deletion | Manual clear/restore evidence |
+| FR-18, FR-19 | Utility busy/cancel, failed load preserves current state | Phase 06 Windows CI and manual verification |
+| NFR-09, NFR-10 | Local unencrypted file warning, ignored slot filename, cloud model filtering and local-only setup instructions | Review actual machine privacy configuration |
+
+No actual Windows/model acceptance is asserted.

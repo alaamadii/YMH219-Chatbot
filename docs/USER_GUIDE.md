@@ -42,4 +42,11 @@ If already cloned, switch to main and pull the latest merged changes. Do not ove
 - Capture at least two authentic screenshots: successful real conversation and either context follow-up or genuine error/recovery state. Do not manufacture replies/screenshots. Use synthetic study prompts only.
 
 ## 5. Limitations
-Fixed model and local endpoint; no model selector, custom prompt UI, streaming, persistence or cloud integration. Clear and application restart remove history. LLM responses may be inaccurate, context windows have limits, and reply speed varies by machine. No manual GUI or live model evidence has been collected in the development workspace.
+Fixed local endpoint; optional model selector, prompt and explicit one-slot local persistence now implemented. No streaming, auto-save/load or cloud integration. Clear and application restart remove in-memory history unless explicitly saved and restored. LLM responses may be inaccurate, context windows have limits, and reply speed varies by machine. No manual GUI or live model evidence has been collected in the development workspace.
+
+## 6. Optional features (Phase 06)
+- Open Options → Model and system prompt. Select a tag returned by the local server or keep current. Optionally type a brief study role. Apply deliberately starts a new chat when settings change; previous saved copy is unaffected.
+- After a genuine answer, Options → Save local copy. Confirm unencrypted local storage/overwrite. One slot: `%LocalAppData%/YMH219-Chatbot/conversation.json`.
+- Restart the app and choose Load saved copy to restore committed turns, selected model and prompt. No auto-send; review settings before sending a follow-up. Draft is not saved.
+- Clear resets only current conversation. Delete saved copy removes the file separately. Save/load/delete work without a running model; discovering models needs Ollama.
+- Verify missing or corrupt archive handling with synthetic data only; existing current chat should stay intact.

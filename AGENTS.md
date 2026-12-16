@@ -41,3 +41,6 @@ PR #3 Windows CI succeeded. `OllamaChatService` is the actual `IChatService` imp
 
 ## Phase 05 desktop baseline
 PR #4 Windows CI succeeded. The real composition root is `Program.Main`; `ChatSession` owns UI-thread presentation state/caller cancellation, `MainForm` renders native controls and `ChatErrorText` maps typed failures. Preserve draft recovery and clear/close semantics; App tests are synthetic and not GUI tests. Do not add optional features at the expense of mandatory Windows/live-model checks, student number and genuine screenshots.
+
+## Phase 06 enhancement baseline
+PR #5 Windows CI passed. Preserve explicit one-slot archive privacy/validation; no implicit save/load, no raw file logging, no remote API. Model selection comes from local GET /api/tags; server cloud disable remains mandatory. Optional settings reset after confirmation, load validates before mutation. Next priority is final real Windows/model validation and submission evidence, not extra features.

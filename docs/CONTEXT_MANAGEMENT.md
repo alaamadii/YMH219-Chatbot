@@ -43,3 +43,6 @@ Reject blank or over-16,000-code-unit user messages before calling the service. 
 
 ## Phase 05 presentation wiring
 The App renders committed Core messages plus one pending user message while awaiting the real service. `ChatSession` prevents duplicate sends, keeps the draft read-only during work, and clears it only after a successful committed pair. Failed/cancelled turns remove pending display while preserving draft and previous committed history. Confirmed clear empties draft/history, invalidates Core identity and cancels the token. App waits for the old task to settle before enabling a new send. No file persistence.
+
+## Phase 06 settings and restore
+Optional settings changes start a new conversation after user confirmation; unchanged settings preserve it. Restore validates complete user/assistant pairs and replaces manager snapshot only while idle. System instruction is prepended once to each request, never stored among committed transcript pairs. No model request is made by loading or settings changes. Archive draft/pending data is excluded. Clear retains current settings and does not delete the saved copy.

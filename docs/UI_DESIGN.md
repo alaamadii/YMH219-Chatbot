@@ -5,7 +5,7 @@
 
 | Component | Behavior |
 |---|---|
-| Header | App title, fixed current model and localhost endpoint (not an assumed online indicator) |
+| Header | App title, current model, localhost endpoint and default/custom prompt indicator (not an online indicator) |
 | `transcript` | Read-only selectable RichTextBox, role-labeled text, scrolling, Unicode and word wrap |
 | `txtMessage` | Multiline draft, 16,000 UTF-16 code-unit restriction, visible character counter |
 | `btnSend` | Send valid draft only; Enter also sends, Shift+Enter inserts newline |
@@ -37,4 +37,11 @@ On success, Core commits the user and assistant atomically, the UI renders the c
 Click/Enter event handlers await asynchronously; no `.Wait()` or `.Result`. The UI renders after starting the task and when it finishes. Normal close cancels in-flight work and defers closing until it completes, so the composition root disposes the client safely. Windows shutdown/task-manager close is not blocked. Old UI results do not update disposed controls. A late cancellation after Core already committed does not undo a completed reply.
 
 ## Scope and verification
-Fixed local model, no settings dialog, no model dropdown, no file persistence, no markdown rendering or streaming. Optional features beyond clear are deferred. Presentation-state tests use synthetic service fixtures, not WinForms control automation. The actual layout, Windows behavior, real model responses and two genuine screenshots must be verified on Windows.
+No markdown rendering, streaming, automatic persistence or cloud connection. Phase 06 adds the optional settings and local archive actions below. Presentation-state tests use synthetic service fixtures, not WinForms control automation. The actual layout, Windows behavior, real model responses and two genuine screenshots must be verified on Windows.
+
+## Phase 06 Options menu
+- Model and system prompt: asynchronously fetch model names, show modal drop-down with actual reported tags plus current model marked unverified if absent; prompt textbox limited to 4,000 units. No changed settings without Apply and, if needed, confirmation that old conversation/draft will be discarded.
+- Save local copy: requires committed history, explicit overwrite/privacy confirmation.
+- Load saved copy: confirms replacement of current conversation, draft and settings; validates before applying.
+- Delete saved copy: explicit confirmation, current chat unchanged.
+- While any file/catalog operation is active, disable conflicting actions, allow Cancel and defer normal close until completion. Status feedback shows outcome; no fabricated model list or hidden persistence. Need actual DPI/layout and keyboard verification on Windows.
