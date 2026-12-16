@@ -1,6 +1,6 @@
 # User Guide — Planned
 
-> The Phase 02 application shell has been scaffolded, but Ollama integration and chat features are **not implemented**.
+> Phase 04 has a real Ollama adapter in Infrastructure, but the desktop shell is not wired to it. Interactive chat remains Phase 05.
 
 ## Prerequisites
 - Windows with a compatible .NET desktop SDK/runtime (version to verify).
@@ -18,7 +18,7 @@ dotnet build Chatbot.slnx -c Release
 dotnet run --project src/Chatbot.App
 ```
 
-## Ollama preparation (planned)
+## Ollama preparation (manual prerequisite)
 ```powershell
 ollama --version
 ollama list
@@ -34,3 +34,5 @@ Only a WinForms initialization shell exists; model installation is not automatic
 
 ## Phase 02 expected startup
 On Windows with a compatible .NET 10 SDK: clone the renamed repository, `dotnet restore Chatbot.slnx`, `dotnet build Chatbot.slnx -c Release`, `dotnet test Chatbot.slnx -c Release`, then `dotnet run --project src/Chatbot.App`. A minimal informational window should appear; it does **not** send messages. These commands have not been executed locally and need actual Windows verification.
+
+Before sending personal text, configure a downloaded local model and disable cloud features in Ollama. See [local configuration and direct API smoke test](LLM_CONFIGURATION.md). These instructions do not claim a working desktop chat until Phase 05 and real testing.

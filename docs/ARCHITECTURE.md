@@ -1,6 +1,6 @@
 # Software Architecture
 
-> Phase 03 implements the Core layer on the merged Phase 02 scaffold. Provider and UI interactions remain planned.
+> Phase 04 implements the real Ollama adapter on the merged Phase 03 Core. The WinForms composition and interaction remain planned.
 
 ## Overview
 Small layered design: a WinForms presentation project, an independent domain/application project, and a provider/persistence implementation project. Dependencies point toward Core. Keep classes understandable to a YMH219 student.
@@ -104,6 +104,19 @@ flowchart LR
   C --> CM["ChatMessage / MessageRole"]
   M --> S["IChatService"]
   S --> R["ChatResult / ChatError"]
-  Future["Future Ollama adapter"] -. implements .-> S
+  Adapter["OllamaChatService"] -. implements .-> S
 ```
 The manager is an asynchronous orchestration class, not an HTTP client. It snapshots and updates state under a lock but awaits provider I/O outside the lock. Read-only collections contain immutable messages. A request identity prevents old completions from affecting a reset conversation. The App must cancel provider I/O when clearing/closing and guard its own UI lifecycle. Provider exceptions that escape classification are sanitized to `Unexpected`; no raw message or exception is logged. Core domain is covered by independent synthetic-service tests. Architecture smoke tests remain unchanged.
+
+## Phase 04 implemented Infrastructure
+```mermaid
+flowchart LR
+  CM["ConversationManager"] --> I["IChatService"]
+  O["OllamaChatService"] -. implements .-> I
+  O --> OPT["OllamaOptions"]
+  O --> DTO["Internal wire DTOs"]
+  O --> HC["Injected HttpClient"]
+  HC --> L["Local Ollama /api/chat"]
+  O --> R["ChatResult"]
+```
+Infrastructure owns the mapping from domain roles to wire strings and from HTTP/JSON outcomes to typed results. The adapter is stateless with respect to conversation history; each request uses the snapshot supplied by Core. The composition root in Phase 05 must create one reusable client with `OllamaHttpClientFactory.Create()`, inject it into `OllamaChatService`, and pass that service to `ConversationManager`. Dispose the client when the application shuts down after cancelling active I/O. No new package or UI change. See [API contract](API_INTEGRATION.md).

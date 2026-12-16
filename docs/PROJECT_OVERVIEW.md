@@ -41,3 +41,6 @@ The .NET 10 solution and minimal Windows Forms shell are scaffolded. An initial 
 
 ## Phase 03 implementation boundary
 The Core layer now provides role-based immutable messages, in-memory conversation snapshots, validated async sending through `IChatService` and failure-safe state. The Phase 02 Windows CI passed. Real HTTP/model integration, WinForms chat controls and screenshots are still outstanding.
+
+## Phase 04 implementation boundary
+The actual Ollama adapter now POSTs ordered messages and parses completed replies through `IChatService`. Local transport and typed error handling are implemented. Phase 03 CI passed; Phase 04 automated tests and actual Ollama/WinForms verification remain separate.

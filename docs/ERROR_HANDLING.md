@@ -6,7 +6,7 @@
 | Concurrent send | Core manager returns Busy | Wait for current response | Retry after completion |
 | No model selected | Configuration validation | Select/install model | Choose model |
 | Ollama not running | `HttpRequestException` / refused connection | Cannot reach local Ollama | Start Ollama |
-| Wrong endpoint | HTTP 404 or URI mismatch | Service/model not found | Check URL |
+| Wrong endpoint | Generic HTTP 404 / rejected origin | Provider rejected request | Check local URL |
 | Missing model | HTTP 404 and provider body | Selected model unavailable | Install/select model |
 | HTTP 429 | Response status | Too many requests | Wait; no automatic spam retries |
 | HTTP 5xx | Response status | Model service unavailable | Retry later |
@@ -28,3 +28,6 @@ Inject fake `HttpMessageHandler` and `CancellationToken`; simulate each exceptio
 
 ## Phase 03 implementation boundary
 `ChatError` is the provider-independent failure category. `ChatResult` cannot contain both an error and an assistant message. Core returns `Validation` before provider invocation for invalid input/model, `Busy` for duplicate in-flight sends, `Cancelled` for caller cancellation or invalidated requests and `InvalidResponse` for a null provider result. An unclassified exception is converted to `Unexpected` without exposing exception text. Known provider/network/timeout categories will be classified by the Phase 04 adapter; user-visible strings and draft recovery belong to Phase 05.
+
+## Phase 04 mapping
+The actual adapter returns `Unreachable` for HTTP transport or I/O failure, `Timeout` for its deadline or HTTP 408/504, `Cancelled` for caller cancellation or HTTP 499, `ModelNotFound` only for recognized model-related 404 diagnostics, and `ProviderRejected` for other non-success statuses (no retries). A 2xx body must be valid completed assistant JSON or results in `InvalidResponse`. Unclassified exceptions map to `Unexpected`. Caller cancellation takes precedence if simultaneously signalled with deadline. Error content is not exposed; Phase 05 must map categories into friendly text. Full mapping and known limitations: [API_INTEGRATION.md](API_INTEGRATION.md).

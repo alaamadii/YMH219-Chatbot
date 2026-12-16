@@ -1,28 +1,55 @@
-# LLM Setup and Configuration Plan
+# Ollama Setup and Configuration
 
-## Proposed default
-Ollama on the user's Windows computer, with `qwen2.5:1.5b` only as a **candidate**. Model is not installed by this repository.
+## Selected default
+Local Ollama on Windows with a downloaded `qwen2.5:1.5b` model. The official [model tag](https://ollama.com/library/qwen2.5:1.5b) is available; actual storage, RAM, speed and installed version on the student's computer still need measurement. Repository does not install Ollama or download models.
 
-## Planned prerequisites
-1. Install Ollama from the official site on Windows; verify installation and how to start it.
-2. Check that the service listens on loopback `http://localhost:11434`.
-3. Run `ollama list`; if empty or required model absent, install the selected model using `ollama pull <model>`.
-4. Record exact model tag, disk usage, memory needs, and observed response time.
-5. Launch WinForms app and send test message. Service-unavailable UI must explain how to start Ollama.
-6. Do not claim all model versions support all languages or hardware.
+## Windows setup
+1. Download and install [Ollama for Windows](https://ollama.com/download/windows).
+2. For local-only mode, set the Ollama user environment variable `OLLAMA_NO_CLOUD=1` and restart the Ollama application/server (or set `disable_ollama_cloud: true` in its server configuration; see [official FAQ](https://docs.ollama.com/faq#how-do-i-disable-ollamas-cloud-features)). Verify logs indicate cloud disabled. An environment variable set in a terminal does not affect an already running server.
+3. Verify the service is running on loopback. If starting manually, first quit any existing Ollama server to avoid a port collision, then use `ollama serve` in the configured environment.
+4. In PowerShell:
+```powershell
+ollama --version
+ollama pull qwen2.5:1.5b
+ollama list
+Invoke-RestMethod -Uri http://localhost:11434/api/tags
+```
+The selected tag must actually appear. The initial model pull requires internet; inference with a downloaded local model can run offline when cloud is disabled.
 
-## Planned configuration
-- `OllamaOptions.BaseUri`: defaults to loopback.
-- `OllamaOptions.Model`: must be installed and nonempty.
-- `RequestTimeout`: finite but allows local inference; user cancellation independent.
-- `SystemPrompt` (optional): short role instruction, kept separate from user messages.
-- `ContextLimit` (optional): explicit policy for many prior turns, never silently remove essential context.
+## Implemented configuration
+| Setting | Default / rule |
+|---|---|
+| OllamaOptions.BaseUri | http://localhost:11434/; HTTP(S) loopback origin only |
+| OllamaOptions.ChatEndpoint | /api/chat relative to the origin |
+| OllamaOptions.DefaultModel | qwen2.5:1.5b; supplied by caller to SendAsync |
+| OllamaOptions.RequestTimeout | 3 minutes; positive, at most 1 hour |
+| Transport | Reusable client from OllamaHttpClientFactory, no proxy/redirect/cookies |
+| System prompt | Optional Core constructor argument; no settings UI yet |
+| History | Full committed turns, no silent truncation; provider context limit still applies |
 
-## Model selection (optional)
-Query installed models using `GET /api/tags`; display only returned tags. If no models: setup instructions instead of a false ready state. Model switch should reset or clearly label conversation context.
+No credential or secret setting is required for the default local downloaded model. No remote URL or cloud support in this adapter. Model discovery via `GET /api/tags` is deferred; the manual command is not an implemented UI feature.
 
-## Offline and alternatives
-Ollama can work without internet after its model is downloaded. First installation/pull requires network. If unavailable, cloud API remains allowed by professor but needs a separate documented provider decision, secure credentials and consent to outbound text transfer.
+## Manual real API smoke test (Windows PowerShell)
+Run only after checking cloud is disabled and the model is installed. Use non-sensitive demonstration text:
 
-## Troubleshooting pointers
-`ollama --version`, `ollama list`, verify local service and security software, inspect port use, ensure enough disk/RAM, try smaller installed model, check endpoint JSON schema.
+```powershell
+$messages = @(@{ role = 'user'; content = 'My sample study topic is encapsulation. Reply briefly.' })
+$body = @{ model = 'qwen2.5:1.5b'; messages = $messages; stream = $false } | ConvertTo-Json -Depth 5
+$reply = Invoke-RestMethod -Uri http://localhost:11434/api/chat -Method Post -ContentType 'application/json' -Body $body -TimeoutSec 180
+$reply.message.content
+$messages += @{ role = 'assistant'; content = $reply.message.content }
+$messages += @{ role = 'user'; content = 'What study topic did I mention?' }
+$body = @{ model = 'qwen2.5:1.5b'; messages = $messages; stream = $false } | ConvertTo-Json -Depth 5
+$followUp = Invoke-RestMethod -Uri http://localhost:11434/api/chat -Method Post -ContentType 'application/json' -Body $body -TimeoutSec 180
+$followUp.message.content
+```
+
+Record date, Windows and Ollama versions, tag, response time and whether the second answer used context. This directly tests the Ollama runtime, **not** WinForms or the C# adapter. Do not invent model output. Phase 05 will use the same API via C#; then test actual desktop response, retry, cancellation and screenshots.
+
+## Troubleshooting
+- Command missing: verify installation and PATH.
+- Connection refused: start Ollama and check port 11434.
+- Model missing: use `ollama list`, pull the exact tag.
+- Slow response: consider a smaller downloaded model or change the documented finite timeout at composition.
+- Unexpected provider response: check compatible runtime version; no fabricated success.
+- If local inference cannot run, discuss a separate cloud implementation, credentials and privacy before changing provider.

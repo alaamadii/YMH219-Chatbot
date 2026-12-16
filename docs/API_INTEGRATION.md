@@ -1,14 +1,18 @@
-# LLM API Integration Contract
+# Ollama API Integration — Phase 04
 
-> The API is not implemented in Phase 01. Verify installed Ollama version and its official HTTP API documentation before Phase 04.
+## Contract and sources
+The real adapter implements Ollama's local non-streaming chat API. Official references reviewed on 16 December 2026:
+- [Generate a chat message](https://docs.ollama.com/api/chat)
+- [API errors](https://docs.ollama.com/api/errors)
+- [API introduction](https://docs.ollama.com/api/introduction)
+- [Local-only mode](https://docs.ollama.com/faq#how-do-i-disable-ollamas-cloud-features)
 
-## Planned local endpoint
-Default Ollama base URL: `http://localhost:11434` (loopback, no cloud account).
+These describe the protocol; no live Ollama instance is installed or verified in the development workspace.
 
-Chat:
-`POST /api/chat`
+## Endpoint and request
+`POST http://localhost:11434/api/chat`; Content-Type: application/json. Local downloaded models do not need an API key. The App should create a shared client using `OllamaHttpClientFactory.Create()` and select `OllamaOptions.DefaultModel` (`qwen2.5:1.5b`) unless configured otherwise.
 
-Illustrative request body:
+Illustrative synthetic input:
 ```json
 {
   "model": "qwen2.5:1.5b",
@@ -19,50 +23,42 @@ Illustrative request body:
   "stream": false
 }
 ```
-This is a design fixture, not a claim of verified live output.
 
-Illustrative response shape:
+The service converts every immutable Core message into a provider DTO with lowercase role and unmodified Unicode content. It does not trim or summarize prior history. The model name is trimmed. `JsonContent.Create` uses System.Text.Json; responses are parsed with `JsonSerializer.DeserializeAsync`. No streaming or tool execution is implemented.
+
+## Response validation
+Illustrative fixture only:
 ```json
 {
   "message": { "role": "assistant", "content": "Example answer" },
   "done": true
 }
 ```
+A successful response must be valid JSON with `done: true`, exactly assistant role, nonblank content and no nonblank error. Unknown fields are ignored. A partial, empty or malformed response is rejected; no fabricated assistant message. Assistant text is displayed as data in the future App. Model output can still be incomplete or inaccurate; no token-window guarantee.
 
-## HTTP contract
-1. Validate text and model configuration before creating a request.
-2. Snapshot ordered message history, including prior user/assistant turns.
-3. Use `HttpClient` injected into `OllamaChatService`; reuse across requests.
-4. Serialize typed DTOs with `System.Text.Json`; POST JSON asynchronously.
-5. Start with `stream=false`, since streaming responses require NDJSON parsing and extra state logic.
-6. Validate HTTP status and response `message.role` and nonempty `message.content`; do not accept arbitrary JSON as a reply.
-7. Distinguish user cancellation from timeout and network failure.
-8. Do not dump request URI/body or model output to logs.
-9. Use `CancellationToken` for all I/O. Do not block the UI thread.
+## Implementation
+- `OllamaOptions`: immutable HTTP(S) loopback origin, default model constant and request deadline (3 minutes by default, positive and at most one hour).
+- `OllamaHttpClientFactory`: reusable caller-owned HTTP client; redirects, proxies and cookies disabled. Its intrinsic timeout is infinite because the adapter owns the per-request deadline.
+- `OllamaChatService : IChatService`: constructs POST request, awaits headers and body, maps response/error to Core result. Client is injected and never disposed by service; request, response, body and linked token source are disposed.
+- Internal DTOs in `OllamaDtos.cs`: explicit JSON property names; no provider types in Core.
+- The linked token combines caller cancellation and the request deadline, covering headers and body. Caller cancellation takes priority over timeout when both are signalled. No automatic retries.
 
-## Failure cases
-| Scenario | User-facing category | Response |
-|---|---|---|
-| Ollama stopped/connection refused | Unreachable | Start Ollama and retry |
-| Model missing / 404 | Model unavailable | Install or choose a model |
-| Bad endpoint / HTTP 4xx | Misconfiguration | Verify settings |
-| HTTP 5xx | Provider failure | Retry or inspect Ollama |
-| Invalid JSON or empty assistant reply | Invalid response | Retry; inspect compatible API |
-| Request time exceeds configured time | Timeout | Retry or select smaller model |
-| User cancels | Cancelled | Keep conversation usable |
-| No installed models | Setup incomplete | Provide model installation instructions |
+## Failure mapping
+| Outcome | Core category |
+|---|---|
+| Empty/invalid model, empty message list, last item not valid user message | Validation |
+| Caller cancelled or HTTP 499 | Cancelled |
+| Deadline / transport cancellation without caller cancellation / HTTP 408 or 504 | Timeout |
+| HTTP/network or I/O failure | Unreachable |
+| HTTP 404 with recognizable model-not-found JSON error | ModelNotFound |
+| Other non-success status (including generic 404, 307, 429, 503) | ProviderRejected |
+| Successful HTTP status but invalid JSON, missing completion, wrong role or empty answer | InvalidResponse |
+| Unclassified exception | Unexpected |
 
-## Manual smoke-test gate
-- `ollama --version`, `ollama list`, actual model present.
-- POST a safe non-sensitive message; observe and document actual output.
-- Send second turn and confirm payload includes prior user and assistant turns.
-- Stop local server and confirm recoverable error.
-- Record OS, Ollama version/model, tested date; no personal chat content in evidence.
+The 404 check is intentionally conservative and not a guaranteed match for every Ollama version. Provider error text and response bodies are not returned or logged. Model-specific context errors may appear as ProviderRejected; the App should show recoverable guidance rather than silently dropping messages.
 
-## Security
-Use loopback-only default. Reject/confirm user changes to remote endpoint rather than silently sending messages to third-party servers. No keys embedded in source. Avoid full request logging because payload contains user text.
+## Security boundary
+Only loopback origins without credentials, path, query or fragment are accepted. The production factory disables automatic redirects and proxies; an arbitrary injected client is trusted and must not be used for production. Local endpoint does not itself guarantee offline operation: install the local model and disable Ollama cloud features (see `LLM_CONFIGURATION.md`). No cloud fallback, secrets, conversation logs, tool execution or remote endpoint UI.
 
-## Provider references (to verify during implementation)
-- https://docs.ollama.com/api/chat
-- https://docs.ollama.com/api/tags
-- https://ollama.com/library/qwen2.5
+## Verification
+Deterministic HTTP-handler tests cover the real adapter and manager-to-HTTP context; they do not invoke Ollama. For live verification see `LLM_CONFIGURATION.md`. WinForms wiring and screenshots belong to Phase 05 and final verification.

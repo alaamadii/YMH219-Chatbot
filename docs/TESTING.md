@@ -80,3 +80,19 @@ dotnet test tests/Chatbot.Core.Tests/Chatbot.Core.Tests.csproj --configuration R
 dotnet test Chatbot.slnx --configuration Release
 ```
 Phase 03 local execution blocked by unavailable .NET SDK; authored tests await the Phase 03 Windows CI result. GUI and real Ollama tests remain outstanding.
+
+## Phase 03 verified evidence
+[Windows CI run 49730180739](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49730180739) completed successfully for commit `895ce4b97a192ffd14f63a01088f5494cab20ec2`, before PR #3 merged.
+
+## Phase 04 test matrix
+| Source | Coverage |
+|---|---|
+| `OllamaOptionsTests.cs` | Default local configuration, IPv4/IPv6/localhost, invalid URI variants, invalid timeout, transport timeout ownership |
+| `OllamaChatServiceTests.cs` | HTTP POST/path/type, stream=false, role order and Unicode, two-turn manager-to-HTTP context, retry after failure, malformed/incomplete responses, status mapping including model/endpoint 404 distinction, network/unexpected failure, invalid input, caller cancellation, request and body deadlines |
+
+The tests use injected fake handlers and synthetic JSON. No real HTTP/network/model, no user secrets. Controlled cancellation and bounded waits avoid unbounded test hangs. Run:
+```powershell
+dotnet test tests/Chatbot.Infrastructure.Tests/Chatbot.Infrastructure.Tests.csproj --configuration Release
+dotnet test Chatbot.slnx --configuration Release
+```
+Local SDK unavailable, Phase 04 Windows CI pending. The separate manual PowerShell Ollama smoke test in [LLM_CONFIGURATION.md](LLM_CONFIGURATION.md) verifies server capability, not the application. Phase 05 requires actual desktop/model verification.

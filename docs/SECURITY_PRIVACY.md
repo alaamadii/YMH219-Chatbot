@@ -1,7 +1,7 @@
 # Security and Privacy
 
 ## Provider boundary
-Default design is local Ollama loopback `http://localhost:11434`; this is a proposal, not a claim that data never leaves the user's device under every configuration. A future cloud/remote endpoint would send text externally and needs visible disclosure.
+The Phase 04 adapter defaults to Ollama loopback `http://localhost:11434`. This is not a claim that data never leaves the user's device under every server configuration. A future cloud/remote endpoint would send text externally and needs visible disclosure.
 
 ## Credentials
 - Local Ollama generally does not require an API key for default loopback chat.
@@ -23,3 +23,6 @@ The assignment explicitly asks for lawful and educational use, not harmful/abusi
 
 ## Resource considerations
 Locally installed models use RAM, disk and CPU/GPU. Avoid unbounded queues or infinite retries. Support cancellation and sensible timeouts; report failures without freezing UI.
+
+## Phase 04 transport constraints
+`OllamaOptions` rejects non-loopback origins, embedded credentials, path/query/fragment. The production client factory disables redirects, proxies and cookies. Injected HTTP clients must be trusted; use the factory in the App. Ollama itself can offer cloud features over localhost, so use a downloaded local model and disable cloud via `OLLAMA_NO_CLOUD=1` (restart server; see official FAQ). No cloud fallback, keys, automatic retries, persistence or raw diagnostics are implemented.

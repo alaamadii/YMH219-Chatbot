@@ -80,3 +80,16 @@ NFR-01: C# and Windows Forms project structure now exists, but successful Window
 | NFR-01, NFR-08 | Phase 02 Windows CI succeeded; Phase 03 adds independent synthetic tests | Phase 03 execution, GUI and live model verification |
 
 All Phase 03 test claims are authored coverage until CI runs. No FR requiring actual UI/provider execution is marked accepted.
+
+## Phase 04 traceability
+| Requirement | Implementation evidence | Remaining |
+|---|---|---|
+| FR-04 | HTTP test asserts second POST includes first user and assistant, then pending user | Live follow-up |
+| FR-05, FR-06 | Actual local Ollama endpoint and encapsulated `OllamaChatService` | Install model; live demo; App wiring |
+| FR-07, FR-09 | POST, explicit wire DTOs, `System.Text.Json`, validated completed assistant result | CI and live model |
+| FR-08, FR-18 | Async HTTP, linked deadline token through body, cancel/timeout tests | UI responsiveness and cancellation wiring |
+| FR-10, FR-19 | Typed transport/status/invalid-response failures and retry test without duplicate context | Friendly UI and real offline demo |
+| FR-11, NFR-09 | Loopback origin, protected transport, no key or raw logs | Review App configuration; disable cloud on local Ollama |
+| NFR-08 | Synthetic HTTP handler tests, no model/runtime dependency | Phase 04 CI result |
+
+Phase 03 CI passed. Phase 04 tests are authored coverage, not live API evidence.

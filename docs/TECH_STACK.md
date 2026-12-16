@@ -1,6 +1,6 @@
 # Technical Stack and Version Policy
 
-> The Phase 02 scaffold passed Windows CI; Phase 03 adds only standard-library Core code and tests, without new package dependencies.
+> Phase 02 and Phase 03 Windows CI passed. Phase 04 uses built-in .NET HTTP and JSON APIs without new package dependencies.
 
 | Component | Candidate | Reason |
 |---|---|---|
@@ -39,3 +39,5 @@ Local inference can take significant time; configure sensible user-cancellable t
 - Local runtime has no `dotnet`; Windows CI must establish whether selected versions restore and build. Ollama/model are not installed or tested here.
 
 Phase 02 CI run 49729407722 completed successfully. Phase 03 requires no new runtime or NuGet dependency; only standard .NET collections, async/cancellation and synchronization APIs. The local workspace still has no `dotnet`; GUI and model verification remain manual gates.
+
+The Phase 04 adapter uses `System.Net.Http`, `System.Net.Http.Json`, `System.Text.Json`, linked cancellation tokens and `HttpMessageHandler` test doubles. Default local model tag was checked against the official library, but the model is not installed or live-tested here.

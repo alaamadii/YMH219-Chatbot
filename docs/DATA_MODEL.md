@@ -43,3 +43,6 @@ Define `OllamaChatRequestDto`, `OllamaMessageDto`, `OllamaChatResponseDto` only 
 - `Clear()` creates a new empty conversation, invalidates outstanding results and retains the constructor's system instruction.
 - `MessageValidator.MaxUserMessageLength` is 16,000 UTF-16 code units (an application input guard, not a model token limit). Nonblank model required, trimmed on send. No hardcoded model in Core.
 - No UI, HTTP, JSON, storage or provider-specific packages are used. The service contract accepts cancellation; the App will own the cancellation token source and user-facing message mapping.
+
+## Phase 04 actual provider DTOs
+Internal `OllamaChatRequestDto` has explicit JSON keys `model`, `messages`, `stream`; each `OllamaMessageDto` maps `role` and `content`. `OllamaChatResponseDto` parses `message`, nullable `done` and optional `error`; missing completion remains distinguishable from true. `OllamaErrorDto` reads 404 error text only for classification. Nothing is logged or persisted. DTOs are Infrastructure-only; `ChatResult` still represents a single valid assistant message or typed failure.
