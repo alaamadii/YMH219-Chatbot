@@ -1,21 +1,21 @@
 # Technical Stack and Version Policy
 
-> The Phase 02 scaffold is configured; versions remain unverified until Windows CI restores/builds.
+> The Phase 02 scaffold passed Windows CI; Phase 03 adds only standard-library Core code and tests, without new package dependencies.
 
 | Component | Candidate | Reason |
 |---|---|---|
 | Language | C# | Professor's environment |
 | Desktop | Windows Forms | Required |
-| Runtime/SDK | .NET 10, `global.json` baseline 10.0.100 | SDK roll-forward `latestFeature`; validation pending |
+| Runtime/SDK | .NET 10, `global.json` baseline 10.0.100 | SDK roll-forward `latestFeature`; Phase 02 CI passed |
 | LLM runtime | Ollama localhost | Free local inference; no cloud API key by default |
 | LLM model | qwen2.5:1.5b (candidate) | Small local model, verify availability/disk/RAM |
 | HTTP | System.Net.Http.HttpClient | Required POST/async |
 | JSON | System.Text.Json | Required serialization |
 | Storage | List<ChatMessage> | Required in-memory ordered context |
 | Optional persistence | System.Text.Json under LocalAppData | Avoid repository-tracked chat |
-| Testing | xUnit 2.9.3; runner 3.1.4; Microsoft.NET.Test.Sdk 17.14.1 | Package versions selected, CI verification pending |
+| Testing | xUnit 2.9.3; runner 3.1.4; Microsoft.NET.Test.Sdk 17.14.1 | Package versions restored/tested in Phase 02 CI |
 | CI | GitHub Actions windows-latest | Windows build/test feedback |
-| Project | `Chatbot.slnx` | Included five projects; CI verification pending |
+| Project | `Chatbot.slnx` | Five projects; Phase 02 Windows CI passed |
 | UI | TableLayoutPanel/WinForms controls | Responsive, simple for student |
 
 ## Runtime policy
@@ -37,3 +37,5 @@ Local inference can take significant time; configure sensible user-cancellable t
 - SDK baseline: 10.0.100 with `latestFeature` roll-forward; CI installs `10.0.x`.
 - CI runner: `windows-latest`, checkout/setup-dotnet/upload-artifact v4 (configured).
 - Local runtime has no `dotnet`; Windows CI must establish whether selected versions restore and build. Ollama/model are not installed or tested here.
+
+Phase 02 CI run 49729407722 completed successfully. Phase 03 requires no new runtime or NuGet dependency; only standard .NET collections, async/cancellation and synchronization APIs. The local workspace still has no `dotnet`; GUI and model verification remain manual gates.

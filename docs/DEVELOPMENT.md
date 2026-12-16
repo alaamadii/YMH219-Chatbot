@@ -15,3 +15,11 @@
 - No chat messages, model calls, API JSON mapping, history, persistence or functional UI implemented.
 - Local `.NET` SDK is absent in the current execution environment; **restore, build, test execution and Windows GUI launch have not been performed locally**. CI result pending PR creation and GitHub run.
 - Next: review CI; do not merge until actual Windows restore/build/tests have passed. Phase 03 will implement Core message models and ordered context.
+
+## 16 December 2026 — Phase 02 verification and Phase 03 Core
+- Verified PR #2 merged at `e388e0da901c42e7721de5afbef9bcf2e99a7ca9` and [Windows CI run 49729407722](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49729407722) succeeded.
+- Implemented `MessageRole`, immutable `ChatMessage`, `Conversation`, `ChatError`, `ChatResult`, `IChatService`, `MessageValidator` and `ConversationManager` in Core.
+- Added tests for input/role invariants, complete context, Unicode, read-only snapshots, provider failures/retries, cancellation, busy-state protection and clear/stale-response handling.
+- No HTTP, JSON, WinForms changes, model setup, persistence, real model responses or screenshots in this phase.
+- The local workspace has no .NET SDK, so Phase 03 build/test results require Windows CI. No local pass count is asserted.
+- Next: Phase 04 implements real Ollama HTTP/JSON and isolated HTTP-handler tests after Phase 03 review/CI.

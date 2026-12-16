@@ -2,7 +2,8 @@
 
 | Error | Detection | User-facing behavior | Recovery |
 |---|---|---|---|
-| Blank input | MessageValidator | Please enter a message | Edit and resend |
+| Blank or oversized input | MessageValidator | Enter 1–16,000 UTF-16 code units of nonblank text | Edit and resend |
+| Concurrent send | Core manager returns Busy | Wait for current response | Retry after completion |
 | No model selected | Configuration validation | Select/install model | Choose model |
 | Ollama not running | `HttpRequestException` / refused connection | Cannot reach local Ollama | Start Ollama |
 | Wrong endpoint | HTTP 404 or URI mismatch | Service/model not found | Check URL |
@@ -24,3 +25,6 @@ A single active request per conversation; cancel on close, switch or clear. Use 
 
 ## Test design
 Inject fake `HttpMessageHandler` and `CancellationToken`; simulate each exception and HTTP status deterministically. A real offline Windows demo is a separate manual test.
+
+## Phase 03 implementation boundary
+`ChatError` is the provider-independent failure category. `ChatResult` cannot contain both an error and an assistant message. Core returns `Validation` before provider invocation for invalid input/model, `Busy` for duplicate in-flight sends, `Cancelled` for caller cancellation or invalidated requests and `InvalidResponse` for a null provider result. An unclassified exception is converted to `Unexpected` without exposing exception text. Known provider/network/timeout categories will be classified by the Phase 04 adapter; user-visible strings and draft recovery belong to Phase 05.

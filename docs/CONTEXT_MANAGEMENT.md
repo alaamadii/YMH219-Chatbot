@@ -5,11 +5,11 @@ Retain conversation messages in an ordered collection and include previous turns
 
 ## Message model
 - `ChatMessage`: `Role` (System, User, Assistant), `Content` (Unicode string), optional timestamp/ID for display or future persistence.
-- `Conversation`: unique identifier, creation/update UTC, ordered messages, optional title.
+- `Conversation`: immutable snapshot with unique identifier, creation/update UTC and ordered committed messages. Title deferred.
 - System instructions are optional and may be inserted as a separately labeled `system` message.
 - Preserve order, distinguish roles, and do not trust content as code or application commands.
 
-## Proposed send operation
+## Implemented send operation (Core) and planned UI behavior
 1. Snapshot currently committed history and validate new user text.
 2. Build `context = [optional system message, history..., new user message]`.
 3. UI shows pending user message, disables conflicting Send, allows Cancel.
@@ -22,7 +22,7 @@ Retain conversation messages in an ordered collection and include previous turns
 For MVP, retain all turns for short classroom demonstrations. For long conversations, warn of context/token/model limits or apply a transparent user-visible policy; never silently drop past messages while claiming complete memory. Exact token budgeting is provider/model dependent, deferred.
 
 ## Race conditions
-Single active request per conversation for MVP. Use `CancellationTokenSource`; cancel on close and when chat is cleared. Use a generation ID or object identity so stale results are discarded after chat reset or switch.
+Single active request per current conversation. The manager guards state with a short lock and per-request identity; it never holds the lock across an await. A second send while busy returns `Busy` without calling the provider. `Clear()` replaces the conversation and invalidates the old identity, allowing a fresh send. Old completion returns `Cancelled` even if the provider ignored cancellation, without touching new history/busy state. The future App owns `CancellationTokenSource` and must cancel it on clear/close (or model switch when resetting context): `Clear()` alone invalidates results but does not stop provider computation. The manager checks caller cancellation before invoking the service and again before committing; cancellation after a successful commit does not undo that turn.
 
 ## Acceptance tests
 - One user message produces payload with just that user message plus optional system message.
@@ -34,3 +34,9 @@ Single active request per conversation for MVP. Use `CancellationTokenSource`; c
 
 ## Privacy
 Messages are kept in memory by default and sent to the configured provider only when Send is pressed. Save/load is optional; if enabled, store under per-user LocalAppData, not in repository, and provide deletion.
+
+## Example of actual Core contract
+For input `"first"` followed by `"follow up"`, a successful first response produces the next immutable request snapshot `[User("first"), Assistant(previous reply), User("follow up")]`. With a configured system message it is prepended exactly once per request. A failed second send leaves the original two messages untouched; retry constructs a fresh snapshot without duplicating the draft.
+
+## Bounds and ownership
+Reject blank or over-16,000-code-unit user messages before calling the service. All successfully committed turns are retained; there is no automatic history truncation or token accounting. The provider must report context-window rejection as a recoverable error. For the small educational MVP, immutable copies simplify safety and review; copying grows with history length. UI owns pending text, and no data is stored on disk. Optional settings and persistence are not implemented.

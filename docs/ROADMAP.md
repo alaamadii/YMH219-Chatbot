@@ -3,8 +3,8 @@
 | Phase | Branch | Deliverable | Status |
 |---|---|---|---|
 | 01 — Planning | `docs/project-planning` | Accurate professor requirements and detailed Markdown docs | Merged — PR #1 |
-| 02 — Initialization | `chore/initialize-project` | Five .NET projects, WinForms shell, CI/test framework | PR prepared; CI verification pending |
-| 03 — Core | `feat/core-domain` | Message models, interfaces, context manager, validator | Not started |
+| 02 — Initialization | `chore/initialize-project` | Five .NET projects, WinForms shell, CI/test framework | Merged — PR #2, Windows CI passed |
+| 03 — Core | `feat/core-domain` | Message models, interfaces, context manager, validator | Implemented on phase branch; CI pending |
 | 04 — Ollama API | `feat/ollama-integration` | Real async POST, JSON parsing, error tests | Not started |
 | 05 — WinForms UI | `feat/chatbot-ui` | Send/receive, transcript, context, failure states | Not started |
 | 06 — Enhancements | `feat/conversation-history` | Optional persistence, system role, model choice, clear | Not started |
@@ -35,4 +35,7 @@ MVP before optional work: initialize → message/context Core → real Ollama ad
 One branch/PR per phase, no unapproved main modifications beyond initial bootstrap, no fabricated test claims. Progress status reflects evidence, not code presence alone.
 
 ## Phase 02 progress
-Source scaffold, SDK metadata, project references, initial screen, tests and Windows CI are in the Phase 02 PR. CI results and real Windows execution are not yet verified. Stage 03 and later remain unstarted; Phase 02 may be marked completed only after successful restore/build/tests. Repository naming mismatch is resolved.
+PR #2 merged into main at `e388e0da901c42e7721de5afbef9bcf2e99a7ca9`. [Windows .NET CI run 49729407722](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49729407722) completed successfully. Manual Windows launch remains pending. Repository naming mismatch is resolved.
+
+## Phase 03 progress
+Core types, message validation, immutable ordered history and async request coordination are implemented; isolated tests cover context, validation, failure, cancellation, concurrency and clear. Phase 03 exit remains gated on actual CI success and PR review. Phase 04 implements the real Ollama adapter; the desktop shell remains unchanged.

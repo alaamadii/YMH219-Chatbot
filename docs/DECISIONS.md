@@ -66,3 +66,12 @@
 **Decision:** Program.cs opens minimal MainForm with clearly labelled initialization state. Actual chat UI, context and Ollama remain Phase 03–05.
 **Alternative:** Implement chat and provider in initialization, rejected because phases require independent review and evidence.
 **Consequence:** A running window alone does not fulfill professor's basic chatbot requirements.
+
+## ADR-011 — Immutable snapshots and request identity
+**Context:** A failed or delayed send must not corrupt future context.  
+**Decision:** Store immutable conversation snapshots, replace them only when committing a user/assistant pair; protect short state transitions with a lock and per-request object identity. Await outside the lock.  
+**Consequence:** Full ordered history is copied on send/commit; appropriate for short educational chats. Clear invalidates old results and opens a fresh conversation; caller must separately cancel provider I/O. No stale completion can release a new request's busy state.
+
+## ADR-012 — Typed failure contract and input guard
+**Decision:** `ChatResult` contains either a valid assistant message or a known `ChatError`. Use a 16,000 UTF-16 code-unit per-user-message guard and nonblank model validation. Preserve all prior successful turns without silent trimming, and leave model-specific token limits to the adapter.  
+**Consequence:** Infrastructure maps provider responses and errors; App maps categories to friendly feedback. Tests simulate success/failure using explicitly synthetic strings. The application guard is not an estimate of the LLM token window.
