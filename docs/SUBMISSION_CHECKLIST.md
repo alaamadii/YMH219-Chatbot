@@ -4,46 +4,48 @@
 - [x] **Repository name matches handout:** `YMH219-Chatbot`.
 - [x] A public repository exists.
 - [ ] GitHub profile URL added to Google Classroom.
-- [ ] Source compiles on Windows and required features operate.
+- [x] Source compiles on Windows; actual [merged main CI](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49745023956) passed.
+- [ ] Required features operate in actual Windows/LLM demo.
 - [x] `.gitignore` excludes bin/, obj/, .vs/, generated artifacts, secrets and local chat data.
-- [ ] Commit history reflects progressive work rather than one last-minute upload.
-- [ ] Repository visible in GitHub profile and link verified.
+- [x] PRs #1–#7 merged in sequence, with progressive phase commits.
+- [x] GitHub repository metadata confirms exact public repository name.
+- [ ] Verify it is visible from the GitHub profile page before Classroom submission.
 - [ ] Clean clone and attempt on another computer completed.
 
 ## Functional
 - [ ] User can send message and see real bot answer.
-- [ ] Ordered conversation history retained.
-- [ ] Subsequent model request includes prior turns and context.
-- [ ] Async HTTP POST with System.Text.Json.
-- [ ] Separate chat service class, maintainable OOP.
+- [x] Ordered conversation history retained in implementation and verified by synthetic tests; live follow-up remains pending.
+- [x] Subsequent model request includes prior turns and context (automated HTTP payload assertions).
+- [x] Async HTTP POST with System.Text.Json (implementation and automated tests).
+- [x] Separate chat service class and independent Core contracts.
 - [ ] Friendly server-offline and other error handling.
-- [ ] No API key committed if cloud provider adopted.
-- [ ] Educational/lawful use.
+- [x] Local Ollama implementation requires no API key; no cloud provider adopted.
+- [x] Educational/lawful use documented.
 
 ## README and screenshots
-- [ ] Project name and short description.
-- [ ] Tech/NuGet versions.
-- [ ] Installation/launch with model prerequisites.
-- [ ] Implemented features and limitations.
+- [x] Project name and short description.
+- [x] Tech/NuGet versions.
+- [x] Installation/launch instructions with model prerequisites.
+- [x] Implemented features and limitations.
 - [ ] At least 2 **genuine** screenshots from running Windows app.
-- [ ] Student name: Alaa Madi (verify display spelling).
-- [ ] Student number supplied by student — **unknown, never invent**.
+- [x] Student name: ALAA K M MADI (confirmed by student).
+- [ ] Student number: omitted at student direction; instructor requests it, so this criterion remains unresolved. Do not invent or publish without direction.
 - [ ] Screenshot files referenced by README.
 
 ## Verification and submission
-- [ ] Restore, Release build and tests pass (record actual results).
+- [x] Verified Phase 07 restore, Release build and 148 tests on PR and merged main; 0 warnings/errors.
 - [ ] Real Ollama model communication tested.
 - [ ] Context follow-up demonstrated.
 - [ ] Offline graceful recovery demonstrated.
-- [ ] Oral explanation prepared (service class, POST JSON, async, history collection).
+- [x] [Oral exam guide](ORAL_EXAM_GUIDE.md) prepared (student must study and demonstrate).
 - [ ] Final submission completed by **20.12.2026**.
 - [ ] Classroom submission confirmation saved by student.
 
 ## Optional — not required for professor minimum
-- [ ] System role/prompt.
-- [ ] Save/load history.
-- [ ] Model selector.
-- [ ] Clear conversation.
+- [x] System role/prompt implemented; manual demonstration pending.
+- [x] Save/load history implemented; manual demonstration pending.
+- [x] Model selector implemented; manual demonstration pending.
+- [x] Clear conversation implemented; manual demonstration pending.
 
 No screenshots, model output, CI successes or classroom submission have been verified as of Phase 01.
 
@@ -91,6 +93,14 @@ Final functional checks remain open until live evidence is observed.
 ## Phase 07 quality gate
 - [x] Verified baseline: 142 passing automated cases, 0 build warnings/errors.
 - [x] Response caps, regression coverage, strict CI and real diagnostic authored.
-- [ ] Phase 07 CI passes and PR reviewed/merged.
+- [x] Phase 07 CI passed and PR #7 merged ([PR CI](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49744345343), [main CI](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49745023956)).
 - [ ] [Manual acceptance](MANUAL_ACCEPTANCE.md) actually executed; live model, GUI, context and recovery evidence recorded.
 - [ ] Student number and at least two authentic screenshots added in Phase 08.
+
+## Phase 08 final preparation
+- [x] Final README, author name, evidence report, Turkish oral explanation guide and screenshot capture instructions prepared.
+- [ ] Phase 08 documentation PR checks pass and student merges PR.
+- [ ] Complete [manual acceptance](MANUAL_ACCEPTANCE.md) locally and record evidence.
+- [ ] Capture and add two actual screenshots and valid README references.
+- [ ] Instructor student-number criterion resolved (not included at student request).
+- [ ] Verify profile link, submit via Google Classroom and confirm delivery. See [final report](FINAL_SUBMISSION.md).

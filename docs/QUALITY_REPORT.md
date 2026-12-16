@@ -14,7 +14,7 @@ PR #6 merged into main at `89a65e4499a55882eac2c7be2bc70464000db95f`. The actual
 | Total | 142 passed, 0 failed, 0 skipped |
 | Test reports | Run artifact chatbot-test-results (ID 16973099492) |
 
-These are baseline results, not results for new Phase 07 changes. The automated tests use fake providers/HTTP handlers, not a running LLM.
+These are the historical Phase 06 baseline results. Phase 07 results are recorded below. The automated tests use fake providers/HTTP handlers, not a running LLM.
 
 ## Focused source review
 | Area | Finding / action |
@@ -31,4 +31,7 @@ These are baseline results, not results for new Phase 07 changes. The automated 
 This is a focused code review, not a comprehensive security audit. A response cap bounds the bytes buffered, not total app/server memory; long histories can still consume resources and exceed provider context limits.
 
 ## Remaining evidence
-New CI: review the Phase 07 PR checks and logs. No local SDK, Windows GUI or Ollama available in the authoring workspace. Real model diagnostic, actual desktop acceptance, authentic screenshots and student number remain open. Follow [manual acceptance](MANUAL_ACCEPTANCE.md). Never report a pass without observed evidence.
+Phase 07 PR and merged main CI both passed (see below). No local SDK, Windows GUI or Ollama available in the authoring workspace. Real model diagnostic, actual desktop acceptance, authentic screenshots and student number remain open. Follow [manual acceptance](MANUAL_ACCEPTANCE.md). Never report a pass without observed evidence.
+
+## Verified Phase 07 results
+Observed from actual CI logs for [PR #7](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49744345343) and [merged main](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49745023956) at `a8fdcfecd77aef641de65050f345230de0b295c5`: SDK 10.0.405, OS version 10.0.26100, 0 warnings and errors, 21 App + 46 Core + 81 Infrastructure = 148 passed, 0 failed or skipped. Main artifact ID 16972779585. Phase 08 changes are documentation-only; check their own CI separately. [Final submission report](FINAL_SUBMISSION.md) distinguishes all open manual evidence.

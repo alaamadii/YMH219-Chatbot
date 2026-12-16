@@ -47,3 +47,6 @@ PR #5 Windows CI passed. Preserve explicit one-slot archive privacy/validation; 
 
 ## Phase 07 quality baseline
 PR #6 merged; actual Windows CI run 49743504187 passed 142 cases. Preserve response byte limits and cancellation; strict CI is required. The optional Chatbot.LiveCheck tool must never be run automatically or treated as GUI proof. Final phase must record actual evidence, not invent screenshots, student number or model replies.
+
+## Phase 08 handoff
+PR #7 merged and main Windows CI run 49745023956 passed 148 tests. Phase 08 is final documentation; author display name is ALAA K M MADI. Student requested name only, so do not add a number without permission (instructor requirement remains unresolved). Local Codex/student should run actual Windows and Ollama checks, capture genuine screenshots under docs/screenshots/, update evidence and README only for observed results, then push a feature branch and open a PR; never merge automatically. No extra features or fictitious evidence.

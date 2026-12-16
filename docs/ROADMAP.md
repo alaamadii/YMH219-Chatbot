@@ -8,8 +8,8 @@
 | 04 — Ollama API | `feat/ollama-integration` | Real async POST, JSON parsing, error tests | Merged — PR #4, Windows CI passed; live test pending |
 | 05 — WinForms UI | `feat/chatbot-ui` | Send/receive, transcript, context, failure states | Merged — PR #5, Windows CI passed; live test pending |
 | 06 — Enhancements | `feat/conversation-history` | Optional persistence, system role, model choice, clear | Merged — PR #6, 142 automated cases passed; live test pending |
-| 07 — Quality | `fix/quality-and-testing` | CI, tests, Windows/manual checks, recovery | Implemented on phase branch; new CI/manual evidence pending |
-| 08 — Submission | `docs/final-submission` | Real screenshots, README, oral checklist, Classroom | Not started |
+| 07 — Quality | `fix/quality-and-testing` | CI, tests, Windows/manual checks, recovery | Merged — PR #7; 148 automated cases passed; live test pending |
+| 08 — Submission | `docs/final-submission` | Real screenshots, README, oral checklist, Classroom | Documentation prepared; awaiting actual Windows evidence and submission |
 
 ## Priorities and dependencies
 MVP before optional work: initialize → message/context Core → real Ollama adapter → usable UI → manual live test. Optional features only when core behavior and deadline are secure. Phase 04 must verify Ollama HTTP contract; Phase 05 must preserve UI responsiveness.
@@ -51,3 +51,6 @@ PR #5 merged at `b25e0862d0640001d24d6a69e3def71768f37f55`; [Windows CI 49742524
 
 ## Phase 07 progress
 PR #6 merged and [Windows CI](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49743504187) succeeded (142 cases). Phase 07 adds bounded JSON, regression tests, opt-in real C# diagnostic and manual checklist. Phase 08 is gated on actual screenshots, student number, current CI and runtime evidence.
+
+## Phase 08 preparation
+PR #7 merged at `a8fdcfecd77aef641de65050f345230de0b295c5` and [main CI](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49745023956) passed all 148 tests. Final README, submission report and oral guide are prepared. Actual screenshot and runtime fields remain empty for local Windows validation; author name confirmed, student number omitted at author direction (instructor requirement unresolved). Final assignment not yet submitted.

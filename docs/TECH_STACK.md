@@ -1,6 +1,6 @@
 # Technical Stack and Version Policy
 
-> Phase 02–04 Windows CI passed. Phase 04 uses built-in .NET HTTP and JSON APIs without new package dependencies.
+> Verified through Phase 07: .NET SDK 10.0.405 on Windows CI, 148 passing automated cases. Production uses built-in .NET HTTP and JSON APIs.
 
 | Component | Candidate | Reason |
 |---|---|---|
@@ -8,14 +8,14 @@
 | Desktop | Windows Forms | Required |
 | Runtime/SDK | .NET 10, `global.json` baseline 10.0.100 | SDK roll-forward `latestFeature`; Phase 02 CI passed |
 | LLM runtime | Ollama localhost | Free local inference; no cloud API key by default |
-| LLM model | qwen2.5:1.5b (candidate) | Small local model, verify availability/disk/RAM |
+| LLM model | qwen2.5:1.5b (default) | Download separately; verify availability/disk/RAM |
 | HTTP | System.Net.Http.HttpClient | Required POST/async |
 | JSON | System.Text.Json | Required serialization |
 | Storage | List<ChatMessage> | Required in-memory ordered context |
 | Optional persistence | System.Text.Json under LocalAppData | Avoid repository-tracked chat |
 | Testing | xUnit 2.9.3; runner 3.1.4; Microsoft.NET.Test.Sdk 17.14.1 | Package versions restored/tested in Phase 02 CI |
 | CI | GitHub Actions windows-latest | Windows build/test feedback |
-| Project | `Chatbot.slnx` | Five projects; Phase 02 Windows CI passed |
+| Project | `Chatbot.slnx` | Seven projects (three production, three tests, one live diagnostic) |
 | UI | TableLayoutPanel/WinForms controls | Responsive, simple for student |
 
 ## Runtime policy
@@ -45,3 +45,5 @@ The Phase 04 adapter uses `System.Net.Http`, `System.Net.Http.Json`, `System.Tex
 Phase 05 uses native WinForms TableLayoutPanel, RichTextBox, TextBox, Button, Label and ProgressBar with no additional runtime packages. `Chatbot.App.Tests` is a sixth solution project targeting net10.0-windows using the existing xUnit versions. Manual visual and model verification still required.
 
 Phase 06 requires no new NuGet dependencies. Uses standard .NET System.Text.Json and asynchronous FileStream for versioned JSON, existing HttpClient for GET /api/tags, native ComboBox/ContextMenuStrip for optional configuration. Phase 05 Windows CI passed; Phase 06 CI and manual verification are pending.
+
+Phase 07 added a net10.0 diagnostic console project without new NuGet dependencies, response limits and strict build. [Merged main CI](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49745023956) verified all seven projects and 148 automated tests. No runtime package/source change in Phase 08.
