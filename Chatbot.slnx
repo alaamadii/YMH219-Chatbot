@@ -9,4 +9,7 @@
     <Project Path="tests/Chatbot.Core.Tests/Chatbot.Core.Tests.csproj" />
     <Project Path="tests/Chatbot.Infrastructure.Tests/Chatbot.Infrastructure.Tests.csproj" />
   </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Chatbot.LiveCheck/Chatbot.LiveCheck.csproj" />
+  </Folder>
 </Solution>

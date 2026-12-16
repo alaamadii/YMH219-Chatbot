@@ -26,7 +26,7 @@ jobs:
       - name: Restore
         run: dotnet restore Chatbot.slnx
       - name: Release build
-        run: dotnet build Chatbot.slnx --configuration Release --no-restore
+        run: dotnet build Chatbot.slnx --configuration Release --no-restore -warnaserror
       - name: Automated tests
         run: dotnet test Chatbot.slnx --configuration Release --no-build --logger trx --results-directory TestResults
       - name: Upload test reports
