@@ -21,3 +21,6 @@ Capture safe errors (type/status only), OS/version, reproduction steps and sanit
 
 ## Phase 02 build issues
 Verify `dotnet --list-sdks` resolves stable 10.0 SDK, Windows Forms workload and NuGet restore. Use `dotnet restore Chatbot.slnx` before release build; inspect the first actual build error instead of guessing. On non-Windows hosts cross-targeting may compile but cannot run the Windows GUI. Check the PR's Windows GitHub Actions logs for actual results.
+
+## Phase 04 adapter troubleshooting
+Recognized model-not-found JSON on HTTP 404 maps to `ModelNotFound`; a general 404, redirect, throttle or other HTTP rejection maps to `ProviderRejected`. A timeout may occur while reading the body, not only waiting for headers. Confirm local-only Ollama settings, installed model tag and exact endpoint. To isolate the runtime, run the manual API smoke test in `LLM_CONFIGURATION.md`; do not copy real personal prompts into logs.

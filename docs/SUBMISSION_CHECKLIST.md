@@ -59,6 +59,14 @@ These are implementation-preparation checks, not final-assignment completion evi
 ## Phase 03 verification status
 - [x] Immutable role-based messages, ordered in-memory history and async service contract authored.
 - [x] Core tests authored for validation, context, retry, cancellation and stale responses.
-- [ ] Phase 03 Windows CI passes and PR reviewed/merged.
+- [x] Phase 03 Windows CI passed and PR #3 merged ([run](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49730180739)).
 - [ ] Actual model HTTP payload, WinForms transcript, user-visible errors, live demonstration and screenshots (later phases).
 Do not check the final functional acceptance boxes until real provider and UI evidence exists.
+
+## Phase 04 verification status
+- [x] Real provider adapter and separate HTTP DTOs implemented.
+- [x] HTTP-context, serialization and error/cancellation tests authored.
+- [x] Local model setup, privacy configuration and manual API smoke-test documented.
+- [ ] Phase 04 Windows CI passes and PR reviewed/merged.
+- [ ] Live local Ollama API test, C# desktop integration, actual responses, offline recovery and screenshots.
+Do not treat synthetic fixtures or direct API runtime checks as evidence of a functioning desktop chatbot.

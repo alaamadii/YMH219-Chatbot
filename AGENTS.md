@@ -35,3 +35,6 @@ The solution contains Chatbot.App, Chatbot.Core, Chatbot.Infrastructure, Chatbot
 
 ## Phase 03 Core baseline
 `Chatbot.Core` now owns immutable message/result/conversation types, `IChatService`, validation and `ConversationManager`. Keep the service signature and typed failures consistent with `docs/DATA_MODEL.md`. Commit user/assistant pairs only on success; `Clear()` invalidates old requests but the App must cancel its own token to stop provider I/O. Do not replace real model integration with the synthetic test service. Phase 02 CI run 49729407722 passed; Phase 03 needs independent verification.
+
+## Phase 04 provider baseline
+PR #3 Windows CI succeeded. `OllamaChatService` is the actual `IChatService` implementation. Phase 05 must compose a reusable `OllamaHttpClientFactory.Create()` client, default `OllamaOptions`, manager and WinForms UI; cancel on close/clear, dispose client appropriately, map typed failures without exposing provider text. Keep loopback-only and document downloaded model/cloud disable. No real live model/GUI evidence yet.

@@ -23,3 +23,11 @@
 - No HTTP, JSON, WinForms changes, model setup, persistence, real model responses or screenshots in this phase.
 - The local workspace has no .NET SDK, so Phase 03 build/test results require Windows CI. No local pass count is asserted.
 - Next: Phase 04 implements real Ollama HTTP/JSON and isolated HTTP-handler tests after Phase 03 review/CI.
+
+## Phase 03 verification and Phase 04 implementation
+- Verified PR #3 merged into main at `1369af19a53c63ba1c73fcc8415b6df85dd138b0` and [Windows CI 49730180739](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49730180739) succeeded.
+- Reviewed official Ollama chat/error/local-only documentation and confirmed the default model tag.
+- Implemented `OllamaOptions`, `OllamaHttpClientFactory`, internal wire DTOs and `OllamaChatService` with real HTTP/JSON, deadline, cancellation and typed error mapping.
+- Authored deterministic tests for options, actual HTTP body/roles/context, invalid responses, HTTP errors, transport/cancellation and response read timeout. No changes to WinForms.
+- Workspace lacks both .NET SDK and Ollama. Phase 04 CI and real model verification are separate outstanding gates; no real output or pass count claimed.
+- Next: compose adapter into WinForms, run live local model and capture genuine screenshots.

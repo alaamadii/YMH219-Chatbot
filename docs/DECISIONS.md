@@ -75,3 +75,11 @@
 ## ADR-012 — Typed failure contract and input guard
 **Decision:** `ChatResult` contains either a valid assistant message or a known `ChatError`. Use a 16,000 UTF-16 code-unit per-user-message guard and nonblank model validation. Preserve all prior successful turns without silent trimming, and leave model-specific token limits to the adapter.  
 **Consequence:** Infrastructure maps provider responses and errors; App maps categories to friendly feedback. Tests simulate success/failure using explicitly synthetic strings. The application guard is not an estimate of the LLM token window.
+
+## ADR-013 — Local-only Ollama transport and ownership
+**Decision:** Restrict options to HTTP(S) loopback origins without path/query/credentials; production factory disables redirects, proxies and cookies; composition root owns one reusable injected HttpClient. Default local downloaded model is qwen2.5:1.5b. Disable cloud features in Ollama itself for offline privacy.  
+**Consequence:** No remote/cloud fallback. Adapter does not control a user's Ollama server or injected test handler.
+
+## ADR-014 — Validate completed response and bound request duration
+**Decision:** Send `stream=false`, require final `done: true` with nonblank assistant text, classify HTTP and transport failures without exposing provider bodies. Linked cancellation deadline defaults to three minutes and applies through response-body reading. No automatic retries.  
+**Consequence:** Partial/malformed responses cannot update history. Generic 404 is not claimed to be a missing model. The App can preserve drafts and display recovery guidance.
