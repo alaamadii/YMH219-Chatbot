@@ -1,6 +1,6 @@
 # Testing Plan and Evidence
 
-> Planning stage only; **zero tests executed** as of Phase 01.
+> Current verified baseline: Phase 06, 142 passing automated cases. Earlier phase-specific pending statements below are historical.
 
 ## Deterministic automated tests (no real Ollama in CI)
 | ID | Scenario | Expected result |
@@ -138,3 +138,6 @@ Record actual observed outcome, OS/SDK/model version and any faults; no pass inf
 No genuine user data; temporary directories cleaned by tests, fake HTTP handlers only. Phase 06 CI pending, no local SDK. Run `dotnet test Chatbot.slnx --configuration Release` on Windows.
 
 Manual checks: with cloud-disabled Ollama, fetch installed model tags, select one and send actual request; change system prompt and verify it influences a real response; explicitly save sample conversation, restart and load, send follow-up; clear current chat, load saved copy, delete saved copy; verify corrupt/missing file recovery without current-state loss. Use only synthetic study text. Capture genuine screenshots during final Windows demonstration.
+
+## Phase 06 verified and Phase 07 regression coverage
+[Windows CI run 49743504187](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49743504187) passed 142 cases (21 App, 46 Core, 75 Infrastructure), build 0 warnings/errors. Phase 07 adds six test cases in `OllamaResponseBoundsTests.cs`: declared oversized chat, actual oversized chat with absent or misleading length, exact-limit valid body, oversized catalog and oversized 404. Existing timeout and cancellation tests remain. CI builds with -warnaserror. New results pending. The opt-in CLI and [manual acceptance matrix](MANUAL_ACCEPTANCE.md) require a real configured runtime and user observation.

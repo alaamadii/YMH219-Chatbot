@@ -118,3 +118,6 @@ Phase 04 CI succeeded. Phase 05 automated tests are authored; no manual acceptan
 | NFR-09, NFR-10 | Local unencrypted file warning, ignored slot filename, cloud model filtering and local-only setup instructions | Review actual machine privacy configuration |
 
 No actual Windows/model acceptance is asserted.
+
+## Phase 07 quality verification
+Baseline NFR-08 build/test evidence: 142 automated tests passed ([Phase 06 Windows CI](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49743504187)). New provider body limits strengthen resource/error isolation without changing mandated full-context POST. The opt-in tool verifies real provider and Core; human Windows acceptance and submission requirements remain unresolved. See [quality report](QUALITY_REPORT.md) and [manual acceptance](MANUAL_ACCEPTANCE.md).

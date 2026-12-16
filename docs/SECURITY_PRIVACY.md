@@ -32,3 +32,6 @@ Transcript is read-only/selectable and model text is appended as plain text with
 
 ## Phase 06 explicit local storage and settings
 The single archive file is unencrypted and contains committed chat text and the optional system prompt. User confirmation warns before save/overwrite/load/delete. No draft, token or network endpoint data is saved. No automatic load or upload; loaded contents are not sent until the user presses Send. Restored system prompt must be reviewed. Ordinary deletion is not secure erasure; OS backups and sync are outside app control. Repository ignores the archive filename and temporary files. Model discovery uses loopback-only transport and filters obvious remote metadata/cloud tags, but the user must disable Ollama cloud features.
+
+## Phase 07 resource protection
+The shared response reader bounds payload bytes (4 MiB chat, 1 MiB tags, 64 KiB inspected 404) and checks both declared and actual length. No partial answer, raw response log, or cloud fallback. JSON parsing and history can still allocate additional memory; manual local-server configuration is essential. The opt-in diagnostic transmits only fixed synthetic prompts and does not persist or print raw replies.

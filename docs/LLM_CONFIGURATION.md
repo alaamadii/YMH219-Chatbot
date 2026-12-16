@@ -59,3 +59,6 @@ The application now uses `OllamaOptions.DefaultModel` and the default local endp
 
 ## Phase 06
 The initial model remains qwen2.5:1.5b. Open Options to refresh the installed-model list; choose a reported model or retain the current model if unavailable. A reported tag may not support chat; provider errors remain recoverable. Names with obvious cloud suffixes or remote metadata are filtered, but this is not a substitute for disabling cloud features in Ollama. Changing model or prompt resets the current conversation after confirmation. No automatic pull or remote endpoint.
+
+## Phase 07 C# live diagnostic
+After verifying the server cloud-disable setting and downloaded default model, run `dotnet run --project tools/Chatbot.LiveCheck --configuration Release -- --confirm-local`. This uses the real production C# adapter and Core manager for model discovery and two chat turns; it reports whether the follow-up contains a fixed synthetic code. No model pull/start, raw reply log, or automatic CI execution. Exit code 2 means recall not demonstrated, not necessarily a transport failure. Then separately launch WinForms and complete [manual acceptance](MANUAL_ACCEPTANCE.md).
