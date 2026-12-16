@@ -24,3 +24,11 @@ Verify `dotnet --list-sdks` resolves stable 10.0 SDK, Windows Forms workload and
 
 ## Phase 04 adapter troubleshooting
 Recognized model-not-found JSON on HTTP 404 maps to `ModelNotFound`; a general 404, redirect, throttle or other HTTP rejection maps to `ProviderRejected`. A timeout may occur while reading the body, not only waiting for headers. Confirm local-only Ollama settings, installed model tag and exact endpoint. To isolate the runtime, run the manual API smoke test in `LLM_CONFIGURATION.md`; do not copy real personal prompts into logs.
+
+## Phase 05 desktop troubleshooting
+- Send disabled: type nonblank text within 16,000 UTF-16 units; wait for existing work to finish.
+- Reply waiting: check local Ollama, model installation and memory. Cancel keeps the draft.
+- Connection error: start Ollama, confirm model via ollama list and resend the draft.
+- Clear waiting: the active request is cancelled and must settle before a new send; late replies are not committed.
+- Close waiting: normal close waits for active cancellation to unwind (the adapter has a finite deadline).
+- Text or sizing issues: record actual Windows/DPI, resize and report reproduction before claiming visual acceptance.

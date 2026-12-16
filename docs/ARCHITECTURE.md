@@ -1,6 +1,6 @@
 # Software Architecture
 
-> Phase 04 implements the real Ollama adapter on the merged Phase 03 Core. The WinForms composition and interaction remain planned.
+> Phase 05 implements the actual Windows Forms presentation and composition on the merged Phase 04 adapter.
 
 ## Overview
 Small layered design: a WinForms presentation project, an independent domain/application project, and a provider/persistence implementation project. Dependencies point toward Core. Keep classes understandable to a YMH219 student.
@@ -120,3 +120,18 @@ flowchart LR
   O --> R["ChatResult"]
 ```
 Infrastructure owns the mapping from domain roles to wire strings and from HTTP/JSON outcomes to typed results. The adapter is stateless with respect to conversation history; each request uses the snapshot supplied by Core. The composition root in Phase 05 must create one reusable client with `OllamaHttpClientFactory.Create()`, inject it into `OllamaChatService`, and pass that service to `ConversationManager`. Dispose the client when the application shuts down after cancelling active I/O. No new package or UI change. See [API contract](API_INTEGRATION.md).
+
+## Phase 05 implemented App
+```mermaid
+flowchart LR
+  P["Program composition"] --> F["MainForm"]
+  F --> S["ChatSession"]
+  S --> M["ConversationManager"]
+  M --> I["IChatService"]
+  O["OllamaChatService"] -. implements .-> I
+  P --> O
+  P --> C["Reusable HttpClient"]
+  O --> C
+  C --> L["Local Ollama"]
+```
+`ChatSession` has UI-thread-owned presentation state and cancellation token lifetime, while `ConversationManager` owns immutable committed history. `MainForm` renders the transcript/pending draft, input controls and status, handles keyboard/mouse events and confirm-clear/close behavior. `ChatErrorText` maps typed errors to actionable messages. `Program` owns transport and form lifetime. No HTTP or JSON in UI; no test-service composition in production. A sixth project (`Chatbot.App.Tests`, net10.0-windows) tests the session state without constructing WinForms controls.

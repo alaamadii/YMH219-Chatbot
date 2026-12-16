@@ -26,3 +26,6 @@ Locally installed models use RAM, disk and CPU/GPU. Avoid unbounded queues or in
 
 ## Phase 04 transport constraints
 `OllamaOptions` rejects non-loopback origins, embedded credentials, path/query/fragment. The production client factory disables redirects, proxies and cookies. Injected HTTP clients must be trusted; use the factory in the App. Ollama itself can offer cloud features over localhost, so use a downloaded local model and disable cloud via `OLLAMA_NO_CLOUD=1` (restart server; see official FAQ). No cloud fallback, keys, automatic retries, persistence or raw diagnostics are implemented.
+
+## Phase 05 UI boundary
+Transcript is read-only/selectable and model text is appended as plain text with URL detection off. No execution, automatic links or file persistence. The fixed default local model is displayed without claiming connection or cloud-disabled state. The user must configure Ollama local-only before sensitive input; use study fixtures. Clear resets in-memory history; no logs or screenshots containing private data.

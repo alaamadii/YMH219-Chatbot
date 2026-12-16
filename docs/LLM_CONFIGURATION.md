@@ -53,3 +53,6 @@ Record date, Windows and Ollama versions, tag, response time and whether the sec
 - Slow response: consider a smaller downloaded model or change the documented finite timeout at composition.
 - Unexpected provider response: check compatible runtime version; no fabricated success.
 - If local inference cannot run, discuss a separate cloud implementation, credentials and privacy before changing provider.
+
+## Phase 05 App wiring
+The application now uses `OllamaOptions.DefaultModel` and the default local endpoint in Program.Main. The fixed model is shown in the header; no runtime selector or remote endpoint configuration is exposed. Once the local service/model are ready, launch with `dotnet run --project src/Chatbot.App --configuration Release` and perform the real desktop checks in `USER_GUIDE.md`.

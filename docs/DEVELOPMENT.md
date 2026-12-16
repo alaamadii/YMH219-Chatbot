@@ -31,3 +31,11 @@
 - Authored deterministic tests for options, actual HTTP body/roles/context, invalid responses, HTTP errors, transport/cancellation and response read timeout. No changes to WinForms.
 - Workspace lacks both .NET SDK and Ollama. Phase 04 CI and real model verification are separate outstanding gates; no real output or pass count claimed.
 - Next: compose adapter into WinForms, run live local model and capture genuine screenshots.
+
+## Phase 04 verification and Phase 05 implementation
+- Verified PR #4 merged at `95bdb24a2cd72990af633935d1898bc1947b66c4` and [Windows CI 49741470541](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49741470541) succeeded.
+- Replaced informational MainForm with native responsive chat UI. Program composes production local Ollama service, Core manager and App session.
+- Added ChatSession state, typed error text, pending user display, send/cancel/clear, draft preservation, close cancellation and keyboard actions.
+- Added Windows-targeted Chatbot.App.Tests to the solution, testing session state with synthetic IChatService, no model or UI automation.
+- Updated technical documents and user/manual acceptance instructions. No fabricated screenshot or model output.
+- Local Linux workspace has no .NET SDK/Windows GUI/Ollama; Phase 05 CI, human Windows/live model testing and authentic screenshots are outstanding.

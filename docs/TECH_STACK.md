@@ -1,6 +1,6 @@
 # Technical Stack and Version Policy
 
-> Phase 02 and Phase 03 Windows CI passed. Phase 04 uses built-in .NET HTTP and JSON APIs without new package dependencies.
+> Phase 02–04 Windows CI passed. Phase 04 uses built-in .NET HTTP and JSON APIs without new package dependencies.
 
 | Component | Candidate | Reason |
 |---|---|---|
@@ -41,3 +41,5 @@ Local inference can take significant time; configure sensible user-cancellable t
 Phase 02 CI run 49729407722 completed successfully. Phase 03 requires no new runtime or NuGet dependency; only standard .NET collections, async/cancellation and synchronization APIs. The local workspace still has no `dotnet`; GUI and model verification remain manual gates.
 
 The Phase 04 adapter uses `System.Net.Http`, `System.Net.Http.Json`, `System.Text.Json`, linked cancellation tokens and `HttpMessageHandler` test doubles. Default local model tag was checked against the official library, but the model is not installed or live-tested here.
+
+Phase 05 uses native WinForms TableLayoutPanel, RichTextBox, TextBox, Button, Label and ProgressBar with no additional runtime packages. `Chatbot.App.Tests` is a sixth solution project targeting net10.0-windows using the existing xUnit versions. Manual visual and model verification still required.
