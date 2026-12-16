@@ -2,8 +2,8 @@
 
 | Phase | Branch | Deliverable | Status |
 |---|---|---|---|
-| 01 — Planning | `docs/project-planning` | Accurate professor requirements and detailed Markdown docs | Prepared for PR |
-| 02 — Initialization | `chore/initialize-project` | Five .NET projects, WinForms shell, CI/test framework | Not started |
+| 01 — Planning | `docs/project-planning` | Accurate professor requirements and detailed Markdown docs | Merged — PR #1 |
+| 02 — Initialization | `chore/initialize-project` | Five .NET projects, WinForms shell, CI/test framework | PR prepared; CI verification pending |
 | 03 — Core | `feat/core-domain` | Message models, interfaces, context manager, validator | Not started |
 | 04 — Ollama API | `feat/ollama-integration` | Real async POST, JSON parsing, error tests | Not started |
 | 05 — WinForms UI | `feat/chatbot-ui` | Send/receive, transcript, context, failure states | Not started |
@@ -33,3 +33,6 @@ MVP before optional work: initialize → message/context Core → real Ollama ad
 
 ## Scope control
 One branch/PR per phase, no unapproved main modifications beyond initial bootstrap, no fabricated test claims. Progress status reflects evidence, not code presence alone.
+
+## Phase 02 progress
+Source scaffold, SDK metadata, project references, initial screen, tests and Windows CI are in the Phase 02 PR. CI results and real Windows execution are not yet verified. Stage 03 and later remain unstarted; Phase 02 may be marked completed only after successful restore/build/tests. Repository naming mismatch is resolved.

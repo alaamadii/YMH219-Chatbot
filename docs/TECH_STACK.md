@@ -1,21 +1,21 @@
 # Technical Stack and Version Policy
 
-> Proposed, not installed or verified in Phase 01.
+> The Phase 02 scaffold is configured; versions remain unverified until Windows CI restores/builds.
 
 | Component | Candidate | Reason |
 |---|---|---|
 | Language | C# | Professor's environment |
 | Desktop | Windows Forms | Required |
-| Runtime/SDK | .NET 10 | Modern target; verify SDK/Visual Studio support |
+| Runtime/SDK | .NET 10, `global.json` baseline 10.0.100 | SDK roll-forward `latestFeature`; validation pending |
 | LLM runtime | Ollama localhost | Free local inference; no cloud API key by default |
 | LLM model | qwen2.5:1.5b (candidate) | Small local model, verify availability/disk/RAM |
 | HTTP | System.Net.Http.HttpClient | Required POST/async |
 | JSON | System.Text.Json | Required serialization |
 | Storage | List<ChatMessage> | Required in-memory ordered context |
 | Optional persistence | System.Text.Json under LocalAppData | Avoid repository-tracked chat |
-| Testing | xUnit and fake HttpMessageHandler | Deterministic offline tests |
+| Testing | xUnit 2.9.3; runner 3.1.4; Microsoft.NET.Test.Sdk 17.14.1 | Package versions selected, CI verification pending |
 | CI | GitHub Actions windows-latest | Windows build/test feedback |
-| Project | SLNX (if supported by installed SDK) | Modern solution |
+| Project | `Chatbot.slnx` | Included five projects; CI verification pending |
 | UI | TableLayoutPanel/WinForms controls | Responsive, simple for student |
 
 ## Runtime policy
@@ -29,3 +29,11 @@ The assignment permits Ollama or a cloud API. Ollama is preferred for zero key b
 
 ## Performance and privacy
 Local inference can take significant time; configure sensible user-cancellable timeout and visible progress. Limit context growth deliberately; truncation/summarization must not silently distort conversation. No chat content in logs.
+
+## Phase 02 actual configuration
+- `Chatbot.App`: `net10.0-windows` with Windows Forms and `EnableWindowsTargeting=true`.
+- `Chatbot.Core`, `Chatbot.Infrastructure`, both xUnit test projects: `net10.0`.
+- Shared `Directory.Build.props`: nullable reference types, implicit using directives and deterministic builds.
+- SDK baseline: 10.0.100 with `latestFeature` roll-forward; CI installs `10.0.x`.
+- CI runner: `windows-latest`, checkout/setup-dotnet/upload-artifact v4 (configured).
+- Local runtime has no `dotnet`; Windows CI must establish whether selected versions restore and build. Ollama/model are not installed or tested here.

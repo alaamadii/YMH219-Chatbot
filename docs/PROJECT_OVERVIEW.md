@@ -4,7 +4,7 @@
 **Assignment title:** LLM ile Sohbet Botu (Chatbot) / Chatbot with LLMs  
 **Deadline:** 20 December 2026  
 **Specified repository name:** `YMH219-Chatbot`  
-**Current repository:** `alaamadii/YMH219-AI-Chatbot` (**naming discrepancy to resolve before submission**).  
+**Current repository:** `alaamadii/YMH219-Chatbot` (**matches the assignment sheet**).  
 **Submission:** GitHub repository + Google Classroom.
 
 ## Educational goal
@@ -35,3 +35,6 @@ With Ollama running and a model available: start the application, send a simple 
 - Running Ollama and installing a model are external prerequisites and cannot be assumed.
 - Local models can require substantial RAM/disk and may respond slowly.
 - Actual functionality, screenshots, Git/CI results and oral readiness must be verified, not inferred from documentation.
+
+## Phase 02 implementation boundary
+The .NET 10 solution and minimal Windows Forms shell are scaffolded. An initial screen is not a real chatbot: conversation logic, Ollama connectivity and authentic screenshots remain future work. The repository was renamed to exactly match the instructor-specified name.

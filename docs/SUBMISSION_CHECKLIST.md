@@ -1,11 +1,11 @@
 # Final Submission Checklist — YMH219 Chatbot
 
 ## Required repository and GitHub
-- [ ] **Resolve repository name:** handout specifies `YMH219-Chatbot`, current URL is `YMH219-AI-Chatbot`.
+- [x] **Repository name matches handout:** `YMH219-Chatbot`.
 - [x] A public repository exists.
 - [ ] GitHub profile URL added to Google Classroom.
 - [ ] Source compiles on Windows and required features operate.
-- [ ] `.gitignore` excludes bin/, obj/, .vs/, generated artifacts, secrets and local chat data.
+- [x] `.gitignore` excludes bin/, obj/, .vs/, generated artifacts, secrets and local chat data.
 - [ ] Commit history reflects progressive work rather than one last-minute upload.
 - [ ] Repository visible in GitHub profile and link verified.
 - [ ] Clean clone and attempt on another computer completed.
@@ -46,3 +46,12 @@
 - [ ] Clear conversation.
 
 No screenshots, model output, CI successes or classroom submission have been verified as of Phase 01.
+
+## Phase 02 verification status
+- [x] Five-project .NET 10/Windows Forms solution scaffold prepared.
+- [x] Four architecture smoke test methods authored.
+- [x] Windows CI workflow configured.
+- [ ] NuGet restore, Release build and automated tests actually pass on CI.
+- [ ] Windows application launched and observed manually.
+- [ ] Real model conversation, follow-up context, offline handling and screenshots (later phases).
+These are implementation-preparation checks, not final-assignment completion evidence.

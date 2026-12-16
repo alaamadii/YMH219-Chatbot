@@ -7,7 +7,7 @@ Build an educational C#/.NET Windows Forms LLM chatbot with real model integrati
 - Read all relevant `docs/*.md` before implementation.
 - One branch and PR per phase, from the latest merged main. Never commit directly to main, merge PRs, enable auto-merge, force-push, or modify unrelated work.
 - Use meaningful commits reflecting progress. Preserve user changes. Report exact PR URL and actual test results.
-- Assignment sheet requests repository name `YMH219-Chatbot` whereas actual repo is `YMH219-AI-Chatbot`: resolve with student before final submission, never silently rename.
+- Repository has been renamed to the instructor-specified `YMH219-Chatbot`; always use its current GitHub URL.
 - GitHub and Google Classroom both required. README must include at least two **genuine** application screenshots, technology/packages, run instructions, capabilities/limitations, student name and number. Do not invent the student number.
 
 ## Architecture
@@ -29,3 +29,6 @@ Build an educational C#/.NET Windows Forms LLM chatbot with real model integrati
 - Use .NET 10 only after verifying compatible SDK and Windows targeting; Windows CI can verify builds if local tooling is unavailable.
 - Run restore/build/tests when possible and distinguish local execution, CI, manual Windows GUI test, and live Ollama test.
 - Stop after the assigned phase; report changes, commit, PR, evidence, blockers, and outstanding verification.
+
+## Phase 02 implementation baseline
+The solution contains Chatbot.App, Chatbot.Core, Chatbot.Infrastructure, Chatbot.Core.Tests, and Chatbot.Infrastructure.Tests. Do not represent the initial WinForms shell as a working LLM chat. Check GitHub Actions before claiming build/test success.

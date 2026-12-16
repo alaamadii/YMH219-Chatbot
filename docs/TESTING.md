@@ -55,3 +55,10 @@ dotnet run --project src/Chatbot.App
 
 ## Exit criteria
 Professor's mandatory functions and honest evidence first. Offline CI tests alone do not prove real model availability or Windows GUI usability.
+
+## Phase 02 initial smoke tests
+- `tests/Chatbot.Core.Tests/ArchitectureTests.cs`: assembly identity and absence of WinForms/App/Infrastructure dependencies.
+- `tests/Chatbot.Infrastructure.Tests/ArchitectureTests.cs`: assembly identity and absence of WinForms/App dependencies.
+- Four `[Fact]` test methods have been authored; **execution result pending CI**, so this is not a pass count.
+- Commands: `dotnet restore Chatbot.slnx`, `dotnet build Chatbot.slnx -c Release --no-restore`, `dotnet test Chatbot.slnx -c Release --no-build`.
+- Windows GUI and live Ollama tests are **not performed** in this phase. CI is configured to run without an LLM or API credential. After the PR opens, inspect the Checks tab and record the actual workflow conclusion.

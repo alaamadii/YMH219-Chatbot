@@ -1,9 +1,17 @@
 # Development Log
 
 ## 16 December 2026 — Phase 01 planning
-- Repository: `alaamadii/YMH219-AI-Chatbot`; assignment sheet specifies `YMH219-Chatbot`, naming decision still pending.
+- Repository was initially `alaamadii/YMH219-AI-Chatbot`; the student subsequently renamed it to the required `alaamadii/YMH219-Chatbot`.
 - Initial repository had no commits. A minimal bootstrap README was added to the default branch solely to make branch and PR creation possible; all subsequent planning changes are intended for `docs/project-planning`.
 - Planning content includes requirements mapped from professor handout, proposed Ollama contract, role-aware context management, UI, testing, security and submission roadmap.
 - No C# source, Ollama installation, real API calls, restore/build/test, Windows execution or screenshots have been produced in this phase.
 - Next gate: approve/merge planning PR, then Phase 02 project and CI scaffolding.
 - After PR creation, record PR number/commit and verify changed-file listing; never claim a check passed without actual run.
+
+## 16 December 2026 — Phase 02 initialization
+- Verified PR #1 is merged into main, repository is public, and the name now matches the professor's requirement.
+- Prepared `chore/initialize-project` with `Chatbot.slnx`, three production projects, two xUnit projects, root SDK/shared-build configuration, the minimal WinForms form and Windows GitHub Actions.
+- Added four deterministic architectural smoke tests: correct assembly names and forbidden dependency checks.
+- No chat messages, model calls, API JSON mapping, history, persistence or functional UI implemented.
+- Local `.NET` SDK is absent in the current execution environment; **restore, build, test execution and Windows GUI launch have not been performed locally**. CI result pending PR creation and GitHub run.
+- Next: review CI; do not merge until actual Windows restore/build/tests have passed. Phase 03 will implement Core message models and ordered context.

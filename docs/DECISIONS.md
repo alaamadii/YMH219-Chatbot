@@ -50,3 +50,19 @@
 **Context:** Assignment handout explicitly names `YMH219-Chatbot` but user-created repository is `YMH219-AI-Chatbot`.  
 **Decision:** Preserve the user's actual repository during development and prominently flag naming mismatch. Do not rename without explicit user approval.  
 **Consequences:** Confirm instructor acceptance or rename before submission.
+
+## ADR-008 follow-up — Repository rename resolved
+**Evidence:** The student renamed the repository to `alaamadii/YMH219-Chatbot` on 16 December 2026, matching the handout. Retain the earlier ADR for historical rationale; no naming decision is outstanding.
+
+## ADR-009 — .NET 10 SLNX and Windows CI scaffold
+**Context:** The assignment requires C# Windows Forms and reliable verifiable source; local `.NET` SDK unavailable in this workspace.
+**Options:** Single WinForms project without tests, or five small projects with Windows CI.
+**Decision:** `Chatbot.slnx`, three production layers, two xUnit projects, SDK baseline 10.0.100 with `latestFeature`, and `windows-latest` validation.
+**Rationale:** Preserve domain independence, meaningful OOP and testability without requiring paid services.
+**Consequences:** More project files; successful builds/tests must be verified in GitHub Actions and actual GUI launch on a Windows machine.
+
+## ADR-010 — Initial WinForms shell before chatbot implementation
+**Context:** Deadline is close; UI functionality must not be falsely marked complete.
+**Decision:** Program.cs opens minimal MainForm with clearly labelled initialization state. Actual chat UI, context and Ollama remain Phase 03–05.
+**Alternative:** Implement chat and provider in initialization, rejected because phases require independent review and evidence.
+**Consequence:** A running window alone does not fulfill professor's basic chatbot requirements.
