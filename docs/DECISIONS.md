@@ -83,3 +83,11 @@
 ## ADR-014 — Validate completed response and bound request duration
 **Decision:** Send `stream=false`, require final `done: true` with nonblank assistant text, classify HTTP and transport failures without exposing provider bodies. Linked cancellation deadline defaults to three minutes and applies through response-body reading. No automatic retries.  
 **Consequence:** Partial/malformed responses cannot update history. Generic 404 is not claimed to be a missing model. The App can preserve drafts and display recovery guidance.
+
+## ADR-015 — WinForms presentation state and composition root
+**Decision:** Keep a single resizable native WinForms form and independent UI-thread-owned `ChatSession` for draft, pending, status and cancellation. The Program composition root wires the real local adapter; Forms never construct provider or JSON objects. Add a Windows-targeted App test project using synthetic service fixtures.  
+**Consequence:** State transitions are testable without a GUI. Actual rendering and live model remain manual checks.
+
+## ADR-016 — Draft recovery, clear and close lifecycle
+**Decision:** Disable conflicting Send/edit while waiting, show pending user message without committing it, preserve draft on error/cancel, and clear it only on success or explicit confirmed clear. Clear invalidates Core and cancels the provider; UI waits until old work settles. Normal close defers until cancellation settles; OS shutdown is not blocked.  
+**Consequence:** No ghost assistant responses or duplicate context; the user may briefly wait while cancellation unwinds. Fixed model and in-memory transcript keep MVP scope small.

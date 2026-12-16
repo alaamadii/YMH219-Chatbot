@@ -44,3 +44,6 @@ The Core layer now provides role-based immutable messages, in-memory conversatio
 
 ## Phase 04 implementation boundary
 The actual Ollama adapter now POSTs ordered messages and parses completed replies through `IChatService`. Local transport and typed error handling are implemented. Phase 03 CI passed; Phase 04 automated tests and actual Ollama/WinForms verification remain separate.
+
+## Phase 05 implementation boundary
+Native WinForms interface and production composition now connect the actual local provider through Core. The App shows current transcript, pending input, status, progress, cancellation and clear; failed requests preserve drafts. Prior Windows CI passed but Phase 05 and actual live GUI are not yet verified.

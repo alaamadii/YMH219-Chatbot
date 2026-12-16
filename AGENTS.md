@@ -38,3 +38,6 @@ The solution contains Chatbot.App, Chatbot.Core, Chatbot.Infrastructure, Chatbot
 
 ## Phase 04 provider baseline
 PR #3 Windows CI succeeded. `OllamaChatService` is the actual `IChatService` implementation. Phase 05 must compose a reusable `OllamaHttpClientFactory.Create()` client, default `OllamaOptions`, manager and WinForms UI; cancel on close/clear, dispose client appropriately, map typed failures without exposing provider text. Keep loopback-only and document downloaded model/cloud disable. No real live model/GUI evidence yet.
+
+## Phase 05 desktop baseline
+PR #4 Windows CI succeeded. The real composition root is `Program.Main`; `ChatSession` owns UI-thread presentation state/caller cancellation, `MainForm` renders native controls and `ChatErrorText` maps typed failures. Preserve draft recovery and clear/close semantics; App tests are synthetic and not GUI tests. Do not add optional features at the expense of mandatory Windows/live-model checks, student number and genuine screenshots.

@@ -40,3 +40,6 @@ For input `"first"` followed by `"follow up"`, a successful first response produ
 
 ## Bounds and ownership
 Reject blank or over-16,000-code-unit user messages before calling the service. All successfully committed turns are retained; there is no automatic history truncation or token accounting. The provider must report context-window rejection as a recoverable error. For the small educational MVP, immutable copies simplify safety and review; copying grows with history length. UI owns pending text, and no data is stored on disk. Optional settings and persistence are not implemented.
+
+## Phase 05 presentation wiring
+The App renders committed Core messages plus one pending user message while awaiting the real service. `ChatSession` prevents duplicate sends, keeps the draft read-only during work, and clears it only after a successful committed pair. Failed/cancelled turns remove pending display while preserving draft and previous committed history. Confirmed clear empties draft/history, invalidates Core identity and cancels the token. App waits for the old task to settle before enabling a new send. No file persistence.

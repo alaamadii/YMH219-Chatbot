@@ -62,3 +62,6 @@ Only loopback origins without credentials, path, query or fragment are accepted.
 
 ## Verification
 Deterministic HTTP-handler tests cover the real adapter and manager-to-HTTP context; they do not invoke Ollama. For live verification see `LLM_CONFIGURATION.md`. WinForms wiring and screenshots belong to Phase 05 and final verification.
+
+## Phase 05 composition
+`Program.Main` now creates one production client with `OllamaHttpClientFactory.Create()`, instantiates `OllamaChatService`, wraps it in Core `ConversationManager` and App `ChatSession`, and injects the session into `MainForm`. The App uses the fixed default model and local endpoint. Async close cancels active work before the client is normally disposed. Actual desktop/model behavior still requires manual verification.

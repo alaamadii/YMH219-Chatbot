@@ -93,3 +93,16 @@ All Phase 03 test claims are authored coverage until CI runs. No FR requiring ac
 | NFR-08 | Synthetic HTTP handler tests, no model/runtime dependency | Phase 04 CI result |
 
 Phase 03 CI passed. Phase 04 tests are authored coverage, not live API evidence.
+
+## Phase 05 traceability
+| Requirement | Code/automated evidence | Remaining verification |
+|---|---|---|
+| FR-01, FR-02 | MainForm input, Send, pending and committed transcript; real Ollama composition | Actual response on Windows |
+| FR-03, FR-04 | Committed history rendered; previous adapter CI passed; session tests verify follow-up/retry | Live follow-up |
+| FR-05–09 | Program wires actual local provider; Form async events; previous HTTP CI passed | Live endpoint and responsive UI |
+| FR-10, FR-19 | Actionable ChatErrorText, preserved draft, status and recovery | Real offline/restart demo |
+| FR-16–18 | Confirmed clear, input guard, caller cancellation and stale result rejection | Manual controls and closing |
+| NFR-01, NFR-02, NFR-08 | Native WinForms and isolated App presentation tests | Phase 05 Windows CI, visual verification |
+| NFR-04 | Updated run/user guide | Student number and at least two authentic screenshots |
+
+Phase 04 CI succeeded. Phase 05 automated tests are authored; no manual acceptance case is marked passed yet.

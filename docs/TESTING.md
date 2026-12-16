@@ -96,3 +96,29 @@ dotnet test tests/Chatbot.Infrastructure.Tests/Chatbot.Infrastructure.Tests.cspr
 dotnet test Chatbot.slnx --configuration Release
 ```
 Local SDK unavailable, Phase 04 Windows CI pending. The separate manual PowerShell Ollama smoke test in [LLM_CONFIGURATION.md](LLM_CONFIGURATION.md) verifies server capability, not the application. Phase 05 requires actual desktop/model verification.
+
+## Phase 04 verified evidence
+[Windows CI run 49741470541](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49741470541) completed successfully for commit `2b455da0aa4b98cf2eda16aac3d052b76e1dafd9`, before PR #4 merged.
+
+## Phase 05 App presentation tests
+`tests/Chatbot.App.Tests/ChatSessionTests.cs` contributes 17 authored fact/theory cases. Coverage: valid pending/send, duplicate suppression, Unicode draft, failed send preserves history/draft and retry has no duplicates, cancel, clear during active/committed conversation, late response discard, close cancellation, blank/oversized draft, friendly failure mapping and blank model rejection. Uses synthetic service fixtures and controlled task completion. No real controls or network exercised.
+```powershell
+dotnet test tests/Chatbot.App.Tests/Chatbot.App.Tests.csproj --configuration Release
+dotnet test Chatbot.slnx --configuration Release
+```
+The App test project targets net10.0-windows and is included in the existing Windows CI. Local .NET SDK unavailable; Phase 05 CI pending. These tests do not prove GUI functionality.
+
+## Phase 05 manual acceptance matrix (not yet executed)
+| Case | Expected observation |
+|---|---|
+| Launch after Ollama setup | Chat window, fixed local model, empty transcript, Send disabled |
+| Send actual study question | Pending text and progress, then real role-labeled reply and cleared input |
+| Follow-up | Actual answer referring to previous turn |
+| Ollama stopped | Friendly error, draft retained, old transcript intact; restart and retry |
+| Cancel active request | Cancellation status, preserved draft and no fake reply |
+| Clear active request | Confirmation, empty transcript/draft, old completion ignored |
+| Close while active | Cancellation, normal closure after cleanup |
+| Keyboard / resize / DPI / Unicode | Enter and Shift+Enter, readable Arabic/Turkish, copy and wrap; no clipping |
+| Screenshots | At least two genuine Windows captures of real conversation/error state |
+
+Record actual observed outcome, OS/SDK/model version and any faults; no pass inferred from code or CI.

@@ -67,6 +67,15 @@ Do not check the final functional acceptance boxes until real provider and UI ev
 - [x] Real provider adapter and separate HTTP DTOs implemented.
 - [x] HTTP-context, serialization and error/cancellation tests authored.
 - [x] Local model setup, privacy configuration and manual API smoke-test documented.
-- [ ] Phase 04 Windows CI passes and PR reviewed/merged.
+- [x] Phase 04 Windows CI passed and PR #4 merged ([run](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49741470541)).
 - [ ] Live local Ollama API test, C# desktop integration, actual responses, offline recovery and screenshots.
 Do not treat synthetic fixtures or direct API runtime checks as evidence of a functioning desktop chatbot.
+
+## Phase 05 verification status
+- [x] Real provider wired into Windows Forms composition root.
+- [x] Transcript, composer, status, pending message, cancellation, clear confirmation and retry authored.
+- [x] App presentation-state tests authored and added to solution.
+- [ ] Phase 05 Windows CI passes and PR reviewed/merged.
+- [ ] Actual Windows launch, real LLM reply and follow-up, offline recovery and UI accessibility/resize checks.
+- [ ] Two genuine screenshots, student number and final submission evidence.
+Final functional checks remain open until live evidence is observed.

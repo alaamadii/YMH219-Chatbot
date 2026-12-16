@@ -1,36 +1,40 @@
-# Windows Forms UI Design
+# Windows Forms UI — Phase 05
 
-> Planned screen and controls. No screenshots or implementation yet.
+## Actual screen structure
+`MainForm` is a single, resizable Windows Forms screen. Layout uses native TableLayoutPanel/Panel controls, Segoe UI, dark text, white transcript/composer, muted status and blue primary action. Default client area 980×680; minimum window 690×520. The UI is an original layout, not a copy of another product.
 
-## Main form
-- `MainForm`: title **YMH219 — AI Chatbot**, with minimum window size, resizable layout and status.
-- `pnlConversation` (FlowLayoutPanel or scrollable RichTextBox): ordered role-labeled message bubbles/text, wraps long answers and Unicode.
-- `txtMessage` (multiline TextBox): source message; keyboard Enter sends and Shift+Enter creates newline if implemented/documented.
-- `btnSend`: validates and sends; disabled during in-flight request.
-- `btnCancel`: cancels active request; visible/enabled only when waiting.
-- `btnNewChat`: optional fresh conversation; should cancel/discard previous pending request.
-- `btnClearHistory`: optional confirm and clear current conversation.
-- `cmbModel`: optional installed-model selector; empty state when none.
-- `lblConnectionStatus`: disconnected/connecting/ready/unknown without assuming server state.
-- `lblStatus`: idle/sending/response/error/cancelled.
-- `progressResponse`: indeterminate during response.
-- `btnSettings`: optional configuration (system prompt, timeout).
+| Component | Behavior |
+|---|---|
+| Header | App title, fixed current model and localhost endpoint (not an assumed online indicator) |
+| `transcript` | Read-only selectable RichTextBox, role-labeled text, scrolling, Unicode and word wrap |
+| `txtMessage` | Multiline draft, 16,000 UTF-16 code-unit restriction, visible character counter |
+| `btnSend` | Send valid draft only; Enter also sends, Shift+Enter inserts newline |
+| `btnCancel` | Request cancellation only when a request is active |
+| `btnClear` | Confirmation before clearing committed messages and current draft; cancels pending work |
+| `lblStatus` | Friendly status/error guidance, color plus actual text |
+| `progressResponse` | Marquee progress while request is pending, including cancellation unwind |
 
-## Layout
-Use table layout/docking for resizable Windows Forms screen. Messages display on top, composer at bottom, model/status in top header. Prefer system font, accessible contrast, keyboard focus, text selectable/copyable. Handle right-to-left languages and Unicode without reversing code examples.
+Users can select/copy transcript text; URLs in the transcript are not clickable and model text is never executed. Controls have accessible names and normal keyboard navigation. Manual testing must verify DPI scaling, focus, Arabic/Turkish rendering and wrapping; no claim of full bidirectional layout support.
 
-## UI state matrix
-| State | Send | Cancel | Message | Status |
+## Composition and presentation state
+`Program.Main` creates the caller-owned reusable client, default options, actual OllamaChatService, ConversationManager and ChatSession, then injects the session into MainForm. The parameterless form constructor is for designer use; the runtime always uses the composed session.
+
+`ChatSession` is UI-thread-owned state, independently testable without mounting controls or calling a real model. It exposes committed messages, draft, pending text, status, busy/closing and allowed actions. It awaits the manager and never constructs HTTP/JSON. Presentation errors are mapped through ChatErrorText; raw provider text is not exposed. The Form is responsible for rendering controls and confirmation dialogs.
+
+## State transitions
+| State | Send | Cancel | Draft | Transcript |
 |---|---|---|---|---|
-| Idle | Enabled for nonblank | Disabled | Editable | Ready |
-| Validating | Disabled briefly | Disabled | Editable | Checking |
-| Waiting | Disabled | Enabled | Preserved | Thinking... |
-| Success | Enabled | Disabled | Cleared if committed | Ready |
-| Failed | Enabled | Disabled | Preserved for retry | Friendly problem |
-| Cancelled | Enabled | Disabled | Preserved for retry | Cancelled |
+| Idle / successful | Enabled for valid draft | Disabled | Editable | Committed history only |
+| Waiting | Disabled | Enabled | Read-only, retained | Pending user entry + previous committed turns |
+| Cancelling | Disabled | Disabled | Read-only until settled | Pending entry while waiting |
+| Failure/cancelled | Enabled for valid preserved draft | Disabled | Editable | Previous committed turns only |
+| Cleared while waiting | Disabled until old request settles | Disabled | Empty | Empty conversation |
+| Closing | Disabled | Disabled | Read-only | No new actions |
 
-## Events
-`btnSend_Click` awaits coordinator/service without `.Wait()`/`.Result`; `btnCancel_Click` signals token; `FormClosing` cancels; `txtMessage_TextChanged` updates send eligibility; `btnNewChat_Click` resets context atomically. Do not append assistant text on failed result. Always restore UI state in `finally`, and guard against stale answers after clear/close.
+On success, Core commits the user and assistant atomically, the UI renders the committed pair and clears the draft. On failure/cancel, the pending entry disappears, original draft remains editable for retry. Clear first invalidates Core identity and then cancels provider token; a new send waits for the old App task to settle. This avoids overlapping requests in the desktop UI even though the Core supports a fresh context after clear.
 
-## Minimum demonstration
-A real message appears in transcript, model response appears, a follow-up uses prior context, offline error remains readable, window stays responsive. No screenshot can be claimed until physically captured in working Windows UI.
+## Form lifecycle
+Click/Enter event handlers await asynchronously; no `.Wait()` or `.Result`. The UI renders after starting the task and when it finishes. Normal close cancels in-flight work and defers closing until it completes, so the composition root disposes the client safely. Windows shutdown/task-manager close is not blocked. Old UI results do not update disposed controls. A late cancellation after Core already committed does not undo a completed reply.
+
+## Scope and verification
+Fixed local model, no settings dialog, no model dropdown, no file persistence, no markdown rendering or streaming. Optional features beyond clear are deferred. Presentation-state tests use synthetic service fixtures, not WinForms control automation. The actual layout, Windows behavior, real model responses and two genuine screenshots must be verified on Windows.

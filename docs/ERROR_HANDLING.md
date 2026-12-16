@@ -31,3 +31,6 @@ Inject fake `HttpMessageHandler` and `CancellationToken`; simulate each exceptio
 
 ## Phase 04 mapping
 The actual adapter returns `Unreachable` for HTTP transport or I/O failure, `Timeout` for its deadline or HTTP 408/504, `Cancelled` for caller cancellation or HTTP 499, `ModelNotFound` only for recognized model-related 404 diagnostics, and `ProviderRejected` for other non-success statuses (no retries). A 2xx body must be valid completed assistant JSON or results in `InvalidResponse`. Unclassified exceptions map to `Unexpected`. Caller cancellation takes precedence if simultaneously signalled with deadline. Error content is not exposed; Phase 05 must map categories into friendly text. Full mapping and known limitations: [API_INTEGRATION.md](API_INTEGRATION.md).
+
+## Phase 05 visible feedback
+`ChatErrorText.For` maps every typed error to clear retry guidance without raw provider text. `ChatSession` preserves the draft on a failed/cancelled send, removes pending display and re-enables Send once the request settles; success clears the draft and shows the committed response. Cancel and clear do not fabricate an assistant turn. UI uses status text plus colors and marquee activity; no assumed online indicator.
