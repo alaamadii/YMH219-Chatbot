@@ -4,7 +4,7 @@ namespace Chatbot.Core;
 public sealed class ConversationManager
 {
     private readonly IChatService _chatService;
-    private readonly ChatMessage? _systemMessage;
+    private ChatMessage? _systemMessage;
     private readonly object _gate = new();
     private Conversation _conversation = Conversation.Empty();
     private object? _activeRequest;
@@ -12,13 +12,44 @@ public sealed class ConversationManager
     public ConversationManager(IChatService chatService, string? systemPrompt = null)
     {
         _chatService = chatService ?? throw new ArgumentNullException(nameof(chatService));
-        if (systemPrompt is not null)
+        if (systemPrompt is not null && systemPrompt.Length > ConversationArchive.MaxSystemPromptLength)
+            throw new ArgumentException("System prompt is too long.", nameof(systemPrompt));
+        if (!string.IsNullOrWhiteSpace(systemPrompt))
             _systemMessage = new ChatMessage(MessageRole.System, systemPrompt);
     }
 
     public Conversation Current
     {
         get { lock (_gate) return _conversation; }
+    }
+
+    public string? SystemPrompt
+    {
+        get { lock (_gate) return _systemMessage?.Content; }
+    }
+
+    public ConversationArchive CreateArchive(string model)
+    {
+        lock (_gate)
+        {
+            if (_activeRequest is not null)
+                throw new InvalidOperationException("Wait for the current request before saving.");
+            return new ConversationArchive(model, _systemMessage?.Content, _conversation.Messages);
+        }
+    }
+
+    /// <summary>Replace only while idle, using a validated archive; no provider call is made.</summary>
+    public void Restore(ConversationArchive archive)
+    {
+        ArgumentNullException.ThrowIfNull(archive);
+        lock (_gate)
+        {
+            if (_activeRequest is not null)
+                throw new InvalidOperationException("Wait for the current request before restoring.");
+            var system = archive.SystemPrompt is null ? null : new ChatMessage(MessageRole.System, archive.SystemPrompt);
+            _conversation = Conversation.FromArchive(archive);
+            _systemMessage = system;
+        }
     }
 
     public bool IsBusy
