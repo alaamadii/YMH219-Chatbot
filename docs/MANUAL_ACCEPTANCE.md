@@ -39,4 +39,4 @@ The live check uses the real C# transport, model catalog and conversation manage
 | M11 | Close during request | Normal close/cancellation, no crash | Not run |
 
 ## Submission evidence
-Capture at least two genuine screenshots of the running Windows app: one actual conversation with assistant response and one follow-up or offline error/recovery. Use non-sensitive example text, no secrets or private data. Put screenshots under `docs/screenshots/`, link in README only after files exist, and record filename, scenario, commit and date. Provide verified student number. No fabricated images or model output.
+Capture at least two genuine screenshots of the running Windows app: one actual conversation with assistant response and one follow-up or offline error/recovery. Use non-sensitive example text, no secrets or private data. Put screenshots under `docs/screenshots/`, link in README only after files exist, and record filename, scenario, commit and date. The handout requests the student number; it is intentionally omitted from README at the author's direction. No fabricated images or model output.

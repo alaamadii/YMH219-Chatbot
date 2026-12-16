@@ -16,7 +16,7 @@ flowchart TD
   INFRATEST["Chatbot.Infrastructure.Tests"] --> INFRA
 ```
 
-## Planned solution structure
+## Solution structure
 - `src/Chatbot.App` — Windows Forms, `net10.0-windows`: Form and controls, error/status feedback, composition root, cancellation.
 - `src/Chatbot.Core` — `net10.0`: `ChatMessage`, `Conversation`, `MessageRole`, `ChatResult`, `IChatService`, `ConversationManager`, input rules.
 - `src/Chatbot.Infrastructure` — `net10.0`: `OllamaChatService`, request/response DTOs, reusable injected `HttpClient`, optional file repository.
@@ -28,8 +28,8 @@ flowchart TD
 - `ConversationManager`: maintains messages in order, validates user requests, snapshots history, appends the assistant's reply only when successful; prevents late responses corrupting conversation state.
 - `IChatService`: `Task<ChatResult> SendAsync(IReadOnlyList<ChatMessage> messages, string model, CancellationToken token)`.
 - `OllamaChatService`: serializes a snapshot into a JSON `POST /api/chat`, handles HTTP/timeout/errors, parses response and validates assistant text.
-- `OllamaModelService` (optional): `GET /api/tags`, accurately lists installed local models.
-- `IConversationRepository` (optional): explicit persistence with opt-in save/load, safe JSON replacement and deletion.
+- `OllamaModelCatalog` via `IModelCatalog` (optional): `GET /api/tags`, accurately lists installed local models.
+- `IConversationStore` / `JsonConversationStore` (optional): explicit persistence with opt-in save/load, safe JSON replacement and deletion.
 
 ## Sequence of one message
 ```mermaid
@@ -66,7 +66,7 @@ stateDiagram-v2
 ```
 
 ## Consistency rule
-Implemented: only commit user and assistant together after a valid successful service result. The future UI shows the draft as pending and preserves it on error. The service receives an immutable ordered snapshot. Core handles cancellation, busy requests and stale results after clearing; no provider or UI dependencies.
+Implemented: only commit user and assistant together after a valid successful service result. The UI shows the draft as pending and preserves it on error. The service receives an immutable ordered snapshot. Core handles cancellation, busy requests and stale results after clearing; no provider or UI dependencies.
 
 ## Failure and privacy boundaries
 Use cancellation, a finite timeout appropriate to slow local inference, friendly error categories (unreachable, missing model, timeout, bad JSON, cancellation), no fake success. No secret or raw chat logs in code or CI. Chat content is sent to configured endpoint only after a user clicks Send; default should be loopback.
@@ -141,3 +141,6 @@ flowchart LR
 
 ## Phase 07 verification boundary
 Infrastructure's internal BoundedJsonBody reads capped byte arrays using the existing linked request token; JSON parsing stays in Infrastructure. The separate net10.0 Chatbot.LiveCheck console project depends only on Core and Infrastructure and composes their real services. It is built in CI, never automatically executed. The desktop architecture is unchanged.
+
+## Final review
+Seven solution projects: three production layers, three automated test projects and one opt-in diagnostic. The composition root creates shared client, Core manager, catalog/store and form/session. Infrastructure is accessed through domain contracts; no new architecture changes in Phase 08. See [oral guide](ORAL_EXAM_GUIDE.md) for the implementation walkthrough.

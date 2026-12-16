@@ -121,3 +121,6 @@ No actual Windows/model acceptance is asserted.
 
 ## Phase 07 quality verification
 Baseline NFR-08 build/test evidence: 142 automated tests passed ([Phase 06 Windows CI](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49743504187)). New provider body limits strengthen resource/error isolation without changing mandated full-context POST. The opt-in tool verifies real provider and Core; human Windows acceptance and submission requirements remain unresolved. See [quality report](QUALITY_REPORT.md) and [manual acceptance](MANUAL_ACCEPTANCE.md).
+
+## Phase 08 final traceability
+[Final submission report](FINAL_SUBMISSION.md) maps all instructor scoring categories to implemented code and verified evidence. NFR-01/08 automated build/test evidence: [merged main CI](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49745023956), 148 passed with zero build warnings/errors. NFR-03/05: public named repo with meaningful phased history and ignore rules; NFR-04: README and confirmed name prepared, genuine screenshots/number outstanding (number omitted at student direction). NFR-06 Classroom submission outstanding. NFR-07 oral study guide prepared. All live behavior and UI acceptance remain separate, including model answers, context and service-offline recovery.
