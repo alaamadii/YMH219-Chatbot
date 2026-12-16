@@ -1,5 +1,13 @@
 # Testing Plan and Evidence
 
+## Final verification — 16 December 2026
+
+Windows 11 (build 22631), .NET SDK 10.0.402, Windows desktop runtime 10.0.13, Ollama 0.40.22, local `qwen2.5:1.5b`. Ollama server log reported `Ollama cloud disabled: true` and bound to `127.0.0.1:11434`.
+
+`dotnet restore Chatbot.slnx` succeeded with three NU1900 advisory lookup warnings because `api.nuget.org` was unreachable. Release build succeeded with those three warnings and zero errors. The `-warnaserror` build failed on the same three NU1900 warnings; the security check was not disabled. `dotnet test Chatbot.slnx --configuration Release --no-build` passed 148/148 (App 21, Core 46, Infrastructure 81).
+
+The opt-in `Chatbot.LiveCheck` exited 0: two actual replies, four committed messages and synthetic-code context recall. In the WinForms UI, the model answered an encapsulation question and replied `Encapsulation` to a follow-up. Stopping Ollama caused a friendly offline error with the two successful turns unchanged and the new draft preserved. Restarting Ollama and retrying produced a third assistant reply, with three user and three assistant turns. See [manual acceptance](MANUAL_ACCEPTANCE.md) and the two genuine captures in `screenshots/`. Other manual matrix cases remain unverified.
+
 > Current verified baseline: Phase 07, 148 passing automated cases on PR and merged main. Earlier phase-specific pending statements below are historical.
 
 ## Deterministic automated tests (no real Ollama in CI)

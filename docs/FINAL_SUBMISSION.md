@@ -4,7 +4,7 @@
 **Course:** YMH219, Nesne Tabanlı Programlama — LLM ile Sohbet Botu  
 **Repository:** https://github.com/alaamadii/YMH219-Chatbot  
 **Deadline:** 20 December 2026  
-**Status:** Implementation and automated verification complete through Phase 07; final documentation prepared in Phase 08. Manual runtime evidence, screenshots and classroom submission not yet completed.
+**Status:** Implementation and automated verification complete through Phase 07; final documentation prepared in Phase 08. Manual chat/context/offline runtime evidence and two screenshots were added in PR #9; classroom submission and remaining manual cases are not completed.
 
 ## Verified implementation baseline
 PRs #1–#7 were reviewed/merged in sequence. Tested main commit: `a8fdcfecd77aef641de65050f345230de0b295c5`. The repository was confirmed public with its instructor-specified name. The strict Release build and all tests were verified using actual GitHub Actions job logs, not inferred from source or a planned run.
@@ -44,4 +44,4 @@ No grade is claimed. Source review at the tested main commit found 79 checked-in
 7. In the appropriate Google Classroom assignment, submit only the requested GitHub profile URL: https://github.com/alaamadii. Confirm submission before the deadline.
 
 ## Live evidence record
-Not collected yet. See the manual acceptance matrix for status and add actual evidence from the student's Windows machine. Screenshots, student number and Classroom submission are not represented as complete.
+See the 16 December 2026 record in [manual acceptance](MANUAL_ACCEPTANCE.md) and the two genuine captures linked in README. Student number is intentionally omitted at the author's request; Classroom submission remains open.

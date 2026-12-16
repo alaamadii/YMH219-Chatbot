@@ -1,6 +1,10 @@
 # Manual Windows and Ollama acceptance
 
-**Status:** Not yet executed. Record actual outcomes, not expected outcomes as passes. Use synthetic study content only.
+**Status:** Partially executed on 16 December 2026. Unobserved cases remain open.
+
+## Observed final checks
+
+Windows 11 build 22631, .NET SDK 10.0.402, Ollama 0.40.22, `qwen2.5:1.5b`; server log confirmed cloud disabled. M01â€“M04 passed: app launched, actual answer received, follow-up answered `Encapsulation`, and offline failure preserved two prior turns plus draft. After restart, retry succeeded with three user/assistant pairs and no duplicate failed turn. M05â€“M11 were not completed. Genuine captures: `screenshots/conversation-context.png` and `screenshots/offline-error.png`.
 
 ## Environment record
 - Date / tester:
@@ -26,10 +30,10 @@ The live check uses the real C# transport, model catalog and conversation manage
 ## Acceptance matrix
 | ID | Action | Expected observation | Actual / status |
 |---|---|---|---|
-| M01 | Launch app | Empty transcript, default model, no crash | Not run |
-| M02 | Send “My study topic is encapsulation. Explain briefly.” | Actual assistant reply; pending state ends | Not run |
-| M03 | Ask “Which topic did I mention?” | Real reply demonstrates context | Not run |
-| M04 | Stop Ollama normally, send again, restart and retry | Friendly error, draft/history retained, retry succeeds without duplicate turn | Not run |
+| M01 | Launch app | Empty transcript, default model, no crash | Passed on 16 December 2026 |
+| M02 | Send â€œMy study topic is encapsulation. Explain briefly.â€‌ | Actual assistant reply; pending state ends | Passed on 16 December 2026 |
+| M03 | Ask â€œWhich topic did I mention?â€‌ | Real reply demonstrates context | Passed on 16 December 2026 |
+| M04 | Stop Ollama normally, send again, restart and retry | Friendly error, draft/history retained, retry succeeds without duplicate turn | Passed on 16 December 2026 |
 | M05 | Cancel a pending reply | No stale/fake reply; preserved draft | Not run |
 | M06 | Confirm Clear with an active or completed chat | No prior committed context or ghost reply | Not run |
 | M07 | Resize window, Enter/Shift+Enter, copy text, try Turkish/Arabic input | Readable UI, controls and text behave correctly | Not run |

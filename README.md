@@ -18,9 +18,16 @@ A C#/.NET Windows Forms chatbot for the Object-Oriented Programming (Nesne Taban
 - Explicitly save, load or delete a single local chat archive; no automatic persistence.
 - Resizable native desktop interface, multiline input and selectable transcript.
 
+## Current status
+**Final verification:** Windows .NET 10 build and 148 automated tests passed locally. A real local Ollama conversation, context follow-up and offline recovery were observed; see [testing evidence](docs/TESTING.md). The strict warnings-as-errors build is blocked locally by NuGet advisory service access (NU1900).
+
 ## Screenshots
 
-<!-- Reserved for two genuine screenshots captured from the running Windows app. See docs/screenshots/README.md. -->
+Genuine captures from the running Windows application with local `qwen2.5:1.5b`:
+
+![Actual conversation and context follow-up](docs/screenshots/conversation-context.png)
+
+![Offline error with preserved history and draft](docs/screenshots/offline-error.png)
 
 ## Technology
 | Component | Technology |
@@ -108,7 +115,9 @@ A request sends the full prior successful message sequence and the new user mess
 
 ## Limitations and privacy
 
-- Actual Windows GUI and real downloaded-model acceptance must be recorded separately; it has not yet been verified in the development workspace.
+The local strict build reports NU1900 when NuGet's advisory endpoint is unavailable; the repository Windows CI passed without warnings.
+
+- Actual Windows GUI, local downloaded-model responses, context follow-up and offline retry were verified on 16 December 2026; see the testing record. Other manual cases remain open.
 - Model responses can be inaccurate; response speed and context capacity depend on the machine and selected model.
 - Complete JSON responses are bounded to 4 MiB for chat, 1 MiB for tags, and 64 KiB for inspected 404 errors. Oversized responses are rejected, not truncated.
 - The transport accepts loopback origins only. A localhost address alone does not prove offline inference; disable server cloud features.

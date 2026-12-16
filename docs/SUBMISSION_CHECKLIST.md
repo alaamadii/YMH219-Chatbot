@@ -1,11 +1,20 @@
 # Final Submission Checklist — YMH219 Chatbot
 
+## Final verification update — 16 December 2026
+
+- [x] Local Windows Release build succeeded with three NU1900 advisory-service warnings; 148 automated tests passed.
+- [x] Real local Ollama replies, context follow-up, offline draft/history preservation and successful retry observed.
+- [x] Two genuine application screenshots saved in `screenshots/` and linked from README.
+- [x] Author name in README: **ALAA K M MADI**. Student number intentionally omitted at the student's request.
+- [ ] Strict warnings-as-errors build: NU1900 remains blocked by unreachable NuGet advisory service; check GitHub CI.
+- [ ] Classroom submission, clean-clone second-machine test and unexecuted manual cases remain open.
+
 ## Required repository and GitHub
 - [x] **Repository name matches handout:** `YMH219-Chatbot`.
 - [x] A public repository exists.
 - [ ] GitHub profile URL added to Google Classroom.
 - [x] Source compiles on Windows; actual [merged main CI](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49745023956) passed.
-- [ ] Required features operate in actual Windows/LLM demo.
+- [x] Required chat, context and offline recovery operated in the actual Windows/LLM demo.
 - [x] `.gitignore` excludes bin/, obj/, .vs/, generated artifacts, secrets and local chat data.
 - [x] PRs #1–#7 merged in sequence, with progressive phase commits.
 - [x] GitHub repository metadata confirms exact public repository name.
@@ -27,16 +36,16 @@
 - [x] Tech/NuGet versions.
 - [x] Installation/launch instructions with model prerequisites.
 - [x] Implemented features and limitations.
-- [ ] At least 2 **genuine** screenshots from running Windows app.
+- [x] At least 2 **genuine** screenshots from running Windows app.
 - [x] Student name: ALAA K M MADI (confirmed by student).
 - [ ] Student number: omitted at student direction; instructor requests it, so this criterion remains unresolved. Do not invent or publish without direction.
-- [ ] Screenshot files referenced by README.
+- [x] Screenshot files referenced by README.
 
 ## Verification and submission
 - [x] Verified Phase 07 restore, Release build and 148 tests on PR and merged main; 0 warnings/errors.
-- [ ] Real Ollama model communication tested.
-- [ ] Context follow-up demonstrated.
-- [ ] Offline graceful recovery demonstrated.
+- [x] Real Ollama model communication tested.
+- [x] Context follow-up demonstrated.
+- [x] Offline graceful recovery demonstrated.
 - [x] [Oral exam guide](ORAL_EXAM_GUIDE.md) prepared (student must study and demonstrate).
 - [ ] Final submission completed by **20.12.2026**.
 - [ ] Classroom submission confirmation saved by student.
