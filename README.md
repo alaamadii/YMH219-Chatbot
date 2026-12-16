@@ -6,7 +6,7 @@
 **Repository:** https://github.com/alaamadii/YMH219-Chatbot
 
 ## Current status
-**Phase 07: Quality and verification.** Phase 06 merged after [Windows CI](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49743504187) passed all 142 automated cases. Phase 07 adds bounded Ollama responses, regression tests, stricter CI and an optional live C# diagnostic. Actual Phase 07 CI and Windows/live-model acceptance remain separate.
+**Final verification:** Windows .NET 10 build and 148 automated tests passed locally. A real local Ollama conversation, context follow-up and offline recovery were observed; see [testing evidence](docs/TESTING.md). The strict warnings-as-errors build is blocked locally by NuGet advisory service access (NU1900).
 
 ## Technology
 - C# / .NET 10; Windows Forms desktop application.
@@ -84,13 +84,17 @@ Enter a non-sensitive study question, press Send, then ask a follow-up. For offl
 See [history contract](docs/CONVERSATION_STORAGE.md), [UI design](docs/UI_DESIGN.md), [API integration](docs/API_INTEGRATION.md) and [Core contracts](docs/DATA_MODEL.md).
 
 ## Screenshots
-The professor requires **at least two authentic screenshots of the working application**. Screenshots are not available yet and must not be substituted with mockups.
+Genuine captures from the running Windows application with local `qwen2.5:1.5b`:
+
+![Actual conversation and context follow-up](docs/screenshots/conversation-context.png)
+
+![Offline error with preserved history and draft](docs/screenshots/offline-error.png)
 
 ## Limitations
-No live LLM or Windows GUI execution has been verified. Core, HTTP and presentation tests passed in Phase 06 CI (142 cases); Phase 07 results must be checked separately. Local inference depends on Ollama and installed model; there is no cloud billing or API key in the proposed default. Manual runtime acceptance and final screenshots are later milestones.
+Local inference depends on Ollama and the installed model. Responses can be inaccurate; long histories can exceed the model context window. The local strict build reports NU1900 when NuGet's advisory endpoint is unavailable.
 
 ## Author
-Alaa Madi — Student number: **to be supplied and verified before final submission**.
+**ALAA K M MADI**
 
 ## Project documentation
 See [project overview](docs/PROJECT_OVERVIEW.md), [requirements](docs/REQUIREMENTS.md), [architecture](docs/ARCHITECTURE.md), [technical stack](docs/TECH_STACK.md), [development log](docs/DEVELOPMENT.md), [testing plan](docs/TESTING.md), [roadmap](docs/ROADMAP.md), and [final submission checklist](docs/SUBMISSION_CHECKLIST.md). See also [quality report](docs/QUALITY_REPORT.md) and [manual acceptance](docs/MANUAL_ACCEPTANCE.md). Additional documents cover Ollama, context, security, errors, UI and user guidance.

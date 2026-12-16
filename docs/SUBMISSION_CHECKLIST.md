@@ -1,5 +1,14 @@
 # Final Submission Checklist — YMH219 Chatbot
 
+## Final verification update — 16 December 2026
+
+- [x] Local Windows Release build succeeded with three NU1900 advisory-service warnings; 148 automated tests passed.
+- [x] Real local Ollama replies, context follow-up, offline draft/history preservation and successful retry observed.
+- [x] Two genuine application screenshots saved in `screenshots/` and linked from README.
+- [x] Author name in README: **ALAA K M MADI**. Student number intentionally omitted at the student's request.
+- [ ] Strict warnings-as-errors build: NU1900 remains blocked by unreachable NuGet advisory service; check GitHub CI.
+- [ ] Classroom submission, clean-clone second-machine test and unexecuted manual cases remain open.
+
 ## Required repository and GitHub
 - [x] **Repository name matches handout:** `YMH219-Chatbot`.
 - [x] A public repository exists.
