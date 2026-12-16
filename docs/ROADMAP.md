@@ -1,0 +1,35 @@
+# Development Roadmap — Deadline 20 December 2026
+
+| Phase | Branch | Deliverable | Status |
+|---|---|---|---|
+| 01 — Planning | `docs/project-planning` | Accurate professor requirements and detailed Markdown docs | Prepared for PR |
+| 02 — Initialization | `chore/initialize-project` | Five .NET projects, WinForms shell, CI/test framework | Not started |
+| 03 — Core | `feat/core-domain` | Message models, interfaces, context manager, validator | Not started |
+| 04 — Ollama API | `feat/ollama-integration` | Real async POST, JSON parsing, error tests | Not started |
+| 05 — WinForms UI | `feat/chatbot-ui` | Send/receive, transcript, context, failure states | Not started |
+| 06 — Enhancements | `feat/conversation-history` | Optional persistence, system role, model choice, clear | Not started |
+| 07 — Quality | `fix/quality-and-testing` | CI, tests, Windows/manual checks, recovery | Not started |
+| 08 — Submission | `docs/final-submission` | Real screenshots, README, oral checklist, Classroom | Not started |
+
+## Priorities and dependencies
+MVP before optional work: initialize → message/context Core → real Ollama adapter → usable UI → manual live test. Optional features only when core behavior and deadline are secure. Phase 04 must verify Ollama HTTP contract; Phase 05 must preserve UI responsiveness.
+
+## Proposed compressed schedule (not a guaranteed delivery)
+- **16 Dec:** Phase 01 planning, Phase 02 initialization, Phase 03 Core as time permits.
+- **17 Dec:** Real Ollama integration and minimal UI.
+- **18 Dec:** Testing, optional features only if feasible.
+- **19 Dec:** Final README, verified screenshots and preparation.
+- **20 Dec:** Professor's submission deadline.
+
+## Exit gates
+- 01: Requirements traced to handout, substantive docs, reviewable PR.
+- 02: SDK/Windows CI restore/build, project references and smoke tests verified.
+- 03: Ordered context and failure/clear/cancel tests actually pass.
+- 04: Fake HTTP tests plus separate real Ollama/model smoke test.
+- 05: Real WinForms send/receive, follow-up context and offline feedback on Windows.
+- 06: Optional features tested or explicitly deferred.
+- 07: Actual automated/manual evidence and privacy audit.
+- 08: >=2 genuine screenshots, runnable setup README, student number, repo name resolved, GitHub/Classroom done.
+
+## Scope control
+One branch/PR per phase, no unapproved main modifications beyond initial bootstrap, no fabricated test claims. Progress status reflects evidence, not code presence alone.

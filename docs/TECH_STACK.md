@@ -1,0 +1,31 @@
+# Technical Stack and Version Policy
+
+> Proposed, not installed or verified in Phase 01.
+
+| Component | Candidate | Reason |
+|---|---|---|
+| Language | C# | Professor's environment |
+| Desktop | Windows Forms | Required |
+| Runtime/SDK | .NET 10 | Modern target; verify SDK/Visual Studio support |
+| LLM runtime | Ollama localhost | Free local inference; no cloud API key by default |
+| LLM model | qwen2.5:1.5b (candidate) | Small local model, verify availability/disk/RAM |
+| HTTP | System.Net.Http.HttpClient | Required POST/async |
+| JSON | System.Text.Json | Required serialization |
+| Storage | List<ChatMessage> | Required in-memory ordered context |
+| Optional persistence | System.Text.Json under LocalAppData | Avoid repository-tracked chat |
+| Testing | xUnit and fake HttpMessageHandler | Deterministic offline tests |
+| CI | GitHub Actions windows-latest | Windows build/test feedback |
+| Project | SLNX (if supported by installed SDK) | Modern solution |
+| UI | TableLayoutPanel/WinForms controls | Responsive, simple for student |
+
+## Runtime policy
+- Verify `dotnet --info`, installed Windows Forms tooling, Visual Studio compatibility and NuGet versions at Phase 02.
+- If local SDK unavailable, use Windows GitHub Actions for restore/build/test, and mark actual GUI execution separately pending.
+- Record exact versions **after** successful restore/build, never invent package versions.
+- `qwen2.5:1.5b` is a proposed Ollama tag, not evidence that the model is installed. Model response quality, inference speed and disk/RAM need real measurement.
+
+## Provider choices
+The assignment permits Ollama or a cloud API. Ollama is preferred for zero key billing and local demonstration. If machine capacity is inadequate, a cloud service is allowed only with student-approved provider, documented account/cost, secrets storage and no committed key. No automatic fallbacks that send conversations externally.
+
+## Performance and privacy
+Local inference can take significant time; configure sensible user-cancellable timeout and visible progress. Limit context growth deliberately; truncation/summarization must not silently distort conversation. No chat content in logs.

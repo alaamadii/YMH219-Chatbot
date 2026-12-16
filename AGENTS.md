@@ -1,0 +1,31 @@
+# Agent Instructions — YMH219 AI Chatbot
+
+## Mission and source of truth
+Build an educational C#/.NET Windows Forms LLM chatbot with real model integration, maintained conversation context, and an encapsulated chat service. The professor's assignment handout is authoritative for requirements; `docs/REQUIREMENTS.md` is its traceable transcription. Deadline: **20 December 2026**. Separate mandatory work from optional enhancements and engineering preferences.
+
+## Git and delivery
+- Read all relevant `docs/*.md` before implementation.
+- One branch and PR per phase, from the latest merged main. Never commit directly to main, merge PRs, enable auto-merge, force-push, or modify unrelated work.
+- Use meaningful commits reflecting progress. Preserve user changes. Report exact PR URL and actual test results.
+- Assignment sheet requests repository name `YMH219-Chatbot` whereas actual repo is `YMH219-AI-Chatbot`: resolve with student before final submission, never silently rename.
+- GitHub and Google Classroom both required. README must include at least two **genuine** application screenshots, technology/packages, run instructions, capabilities/limitations, student name and number. Do not invent the student number.
+
+## Architecture
+- `Chatbot.App` (WinForms) owns presentation, `Chatbot.Core` owns models/context/interfaces, `Chatbot.Infrastructure` owns Ollama HTTP/JSON and optional persistence.
+- No HTTP or provider JSON parsing in the form; `IChatService` exposes async request handling with `CancellationToken`.
+- Store conversation as ordered messages with roles; send prior context with each chat request and append assistant messages only on successful responses.
+- Use reusable `HttpClient`, HTTP POST and `System.Text.Json`. Automated tests fake HTTP without a real LLM. Never claim live model testing until done.
+- No fabricated LLM responses, pretend connectivity, fake screenshots, hardcoded secrets, or silent error swallowing. User-visible errors must be understandable and recoverable.
+- Keep complexity proportional to course; complete mandatory MVP before optional model switching, system prompts or persistence.
+
+## Privacy and safety
+- Local Ollama preferred to avoid cloud API credentials, but model installation is separate. Explain that endpoint privacy depends on actual configuration.
+- Never commit credentials, conversations, chat logs, or model files. No raw user messages in diagnostic logs.
+- Avoid harmful/abusive functionality, respect model/provider usage restrictions, and disclose limitations.
+
+## Documentation and testing
+- Markdown technical documentation in English under `docs/`, kept consistent with actual code; README and AGENTS stay in root.
+- Update requirements, architecture, decisions, development log, testing, roadmap and submission checklist on each phase.
+- Use .NET 10 only after verifying compatible SDK and Windows targeting; Windows CI can verify builds if local tooling is unavailable.
+- Run restore/build/tests when possible and distinguish local execution, CI, manual Windows GUI test, and live Ollama test.
+- Stop after the assigned phase; report changes, commit, PR, evidence, blockers, and outstanding verification.
