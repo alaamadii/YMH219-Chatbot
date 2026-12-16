@@ -99,3 +99,11 @@
 ## ADR-018 — Model and prompt configuration
 **Decision:** Discover names from Ollama GET /api/tags, filter obvious cloud/remote names, retain current if discovery unavailable. No arbitrary manual model entry or automatic download. Changing model/system prompt starts new conversation after confirmation. Limit prompt to 4,000 UTF-16 units. 
 **Consequence:** No mixed-configuration transcript; discovery does not establish chat capability or guarantee offline inference. User must disable server cloud features.
+
+## ADR-019 — Bounded provider response bodies
+**Decision:** Cap buffered success chat JSON at 4 MiB, tags at 1 MiB and inspected 404 body at 64 KiB; enforce actual stream length as well as Content-Length. Return typed InvalidResponse on oversized successful response, ProviderRejected on oversized 404. Never use partial response or trim chat context.
+**Consequence:** A malicious or unexpectedly large response cannot fill unbounded buffers; valid overly large replies will be rejected. Parsing and conversation history can still allocate additional memory.
+
+## ADR-020 — Opt-in live diagnostic and strict build
+**Decision:** Build a separate console diagnostic using production adapter and Core, explicitly opt in with --confirm-local, never run it in ordinary tests. Require warning-free Release build.
+**Consequence:** Students can distinguish model connectivity/recall from UI behavior. Actual live GUI and screenshot evidence remains required.

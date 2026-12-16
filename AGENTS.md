@@ -44,3 +44,6 @@ PR #4 Windows CI succeeded. The real composition root is `Program.Main`; `ChatSe
 
 ## Phase 06 enhancement baseline
 PR #5 Windows CI passed. Preserve explicit one-slot archive privacy/validation; no implicit save/load, no raw file logging, no remote API. Model selection comes from local GET /api/tags; server cloud disable remains mandatory. Optional settings reset after confirmation, load validates before mutation. Next priority is final real Windows/model validation and submission evidence, not extra features.
+
+## Phase 07 quality baseline
+PR #6 merged; actual Windows CI run 49743504187 passed 142 cases. Preserve response byte limits and cancellation; strict CI is required. The optional Chatbot.LiveCheck tool must never be run automatically or treated as GUI proof. Final phase must record actual evidence, not invent screenshots, student number or model replies.

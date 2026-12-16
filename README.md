@@ -6,7 +6,7 @@
 **Repository:** https://github.com/alaamadii/YMH219-Chatbot
 
 ## Current status
-**Phase 06: Optional enhancements.** The real WinForms application, Core and Ollama adapter passed prior Windows CI. This branch adds explicit local save/load/delete, model discovery and custom system prompt. Phase 06 CI and actual Windows/live model verification are outstanding.
+**Phase 07: Quality and verification.** Phase 06 merged after [Windows CI](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49743504187) passed all 142 automated cases. Phase 07 adds bounded Ollama responses, regression tests, stricter CI and an optional live C# diagnostic. Actual Phase 07 CI and Windows/live-model acceptance remain separate.
 
 ## Technology
 - C# / .NET 10; Windows Forms desktop application.
@@ -26,18 +26,20 @@ tests/
   Chatbot.Core.Tests/
   Chatbot.Infrastructure.Tests/
   Chatbot.App.Tests/
+tools/
+  Chatbot.LiveCheck/
 docs/
 .github/workflows/dotnet.yml
 ```
 
 ## Setup and run — Windows
-Install a stable **.NET 10 SDK** and a Windows Forms-capable Visual Studio environment. Phase 02–05 Windows CI verified restore, build and tests; Phase 06 verification and manual launch are separate:
+Install a stable **.NET 10 SDK** and a Windows Forms-capable Visual Studio environment. Phase 02–06 Windows CI verified restore, build and tests; Phase 07 CI and manual launch are separate:
 ```powershell
 git clone https://github.com/alaamadii/YMH219-Chatbot.git
 cd YMH219-Chatbot
 dotnet --info
 dotnet restore Chatbot.slnx
-dotnet build Chatbot.slnx --configuration Release
+dotnet build Chatbot.slnx --configuration Release -warnaserror
 dotnet test Chatbot.slnx --configuration Release
 ```
 Before launching the chatbot, install [Ollama for Windows](https://ollama.com/download/windows), disable cloud features and pull the model:
@@ -46,7 +48,11 @@ ollama --version
 ollama pull qwen2.5:1.5b
 ollama list
 ```
-See [LLM configuration and manual smoke test](docs/LLM_CONFIGURATION.md) for local-only setup. Ensure Ollama is running with cloud features disabled, then run from the repository root:
+See [LLM configuration and manual smoke test](docs/LLM_CONFIGURATION.md) for local-only setup. Ensure Ollama is running with cloud features disabled. To optionally check the actual C# adapter and context using synthetic prompts, run:
+```powershell
+dotnet run --project tools/Chatbot.LiveCheck --configuration Release -- --confirm-local
+```
+The diagnostic does not test WinForms. Then launch from the repository root:
 ```powershell
 dotnet run --project src/Chatbot.App --configuration Release
 ```
@@ -62,7 +68,7 @@ Enter a non-sensitive study question, press Send, then ask a follow-up. For offl
 - Real async HTTP POST `/api/chat`, non-streaming typed JSON request/response.
 - Sends the full ordered history supplied by Core; validates final assistant response.
 - Loopback-only configuration, reusable transport, 3-minute default deadline, cancellation and recoverable typed errors.
-- Deterministic HTTP tests for payload, status/error mapping and context across turns.
+- Deterministic HTTP tests for payload, status/error mapping and context across turns; byte limits of 4 MiB for chat, 1 MiB for tags and 64 KiB for inspected 404 errors.
 
 ## Implemented desktop functions
 - Responsive resizable native WinForms window, role-labeled selectable transcript and multiline message input.
@@ -81,13 +87,13 @@ See [history contract](docs/CONVERSATION_STORAGE.md), [UI design](docs/UI_DESIGN
 The professor requires **at least two authentic screenshots of the working application**. Screenshots are not available yet and must not be substituted with mockups.
 
 ## Limitations
-No live LLM or Windows GUI execution has been verified. Core, HTTP and presentation tests passed in Phase 03–05 CI; Phase 06 enhancements await their own CI verification. Local inference depends on Ollama and installed model; there is no cloud billing or API key in the proposed default. Manual runtime acceptance and final screenshots are later milestones.
+No live LLM or Windows GUI execution has been verified. Core, HTTP and presentation tests passed in Phase 06 CI (142 cases); Phase 07 results must be checked separately. Local inference depends on Ollama and installed model; there is no cloud billing or API key in the proposed default. Manual runtime acceptance and final screenshots are later milestones.
 
 ## Author
 Alaa Madi — Student number: **to be supplied and verified before final submission**.
 
 ## Project documentation
-See [project overview](docs/PROJECT_OVERVIEW.md), [requirements](docs/REQUIREMENTS.md), [architecture](docs/ARCHITECTURE.md), [technical stack](docs/TECH_STACK.md), [development log](docs/DEVELOPMENT.md), [testing plan](docs/TESTING.md), [roadmap](docs/ROADMAP.md), and [final submission checklist](docs/SUBMISSION_CHECKLIST.md). Additional technical documents cover Ollama, context, security, errors, UI and user guidance.
+See [project overview](docs/PROJECT_OVERVIEW.md), [requirements](docs/REQUIREMENTS.md), [architecture](docs/ARCHITECTURE.md), [technical stack](docs/TECH_STACK.md), [development log](docs/DEVELOPMENT.md), [testing plan](docs/TESTING.md), [roadmap](docs/ROADMAP.md), and [final submission checklist](docs/SUBMISSION_CHECKLIST.md). See also [quality report](docs/QUALITY_REPORT.md) and [manual acceptance](docs/MANUAL_ACCEPTANCE.md). Additional documents cover Ollama, context, security, errors, UI and user guidance.
 
 ## Responsible use
 Use for lawful learning and experimentation. Model answers may be inaccurate; avoid entering personal or secret data. A local endpoint is not by itself proof of offline inference: use a downloaded model and disable Ollama cloud features.

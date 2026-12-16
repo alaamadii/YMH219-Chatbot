@@ -68,3 +68,6 @@ Deterministic HTTP-handler tests cover the real adapter and manager-to-HTTP cont
 
 ## Phase 06 model discovery
 `OllamaModelCatalog` calls official [GET /api/tags](https://docs.ollama.com/api/tags), checked during this phase, through the same loopback-only HttpClient. A successful response must have a models array with string name fields; names are filtered, deduplicated and sorted. Explicit remote metadata and obvious cloud suffixes are excluded, but tag discovery does not guarantee local-only inference or chat capability. Keep Ollama cloud disabled. A ten-second linked deadline covers headers and body. Empty list is a valid response, not invented models; transport, JSON, status and cancellation map to typed failure. Current model is retained if discovery fails. No model download or automatic send.
+
+## Phase 07 response limits
+Buffer at most 4 MiB on successful POST /api/chat, 1 MiB on GET /api/tags and 64 KiB when classifying 404. A declared over-limit size is rejected immediately; absent/misleading length is checked against actual bytes read. The reader stops at limit + one byte, passes the linked token and does not return partial JSON. Oversized successful responses map to InvalidResponse; oversized 404 maps to ProviderRejected. Other unsuccessful statuses still do not read provider bodies.

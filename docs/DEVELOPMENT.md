@@ -47,3 +47,9 @@
 - Authored 31 new tests across Core, Infrastructure and App, using only synthetic content and temporary directories.
 - Local Linux workspace lacks .NET SDK, Ollama and Windows GUI; actual Phase 06 CI and live/manual results remain separate.
 - Next: focused quality gate and final submission, including authentic screenshots and student number.
+
+## Phase 06 verification and Phase 07 quality
+- Verified PR #6 merge at `89a65e4499a55882eac2c7be2bc70464000db95f` and [Windows CI run](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49743504187): 142 passed with zero build warnings/errors.
+- Added bounded JSON reader used by chat, tags and 404 classification; reject oversize without logging or truncation. Six new regression cases; CI treats build warnings as errors.
+- Added optional live diagnostic that uses production transport and sends two synthetic prompts only on explicit confirmation; no test double, no automatic pull, no automated live inference.
+- Updated documentation and acceptance matrix; local .NET SDK, Windows GUI and Ollama unavailable, so new CI and runtime evidence remain outstanding.

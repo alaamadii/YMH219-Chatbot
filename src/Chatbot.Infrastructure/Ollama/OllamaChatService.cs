@@ -72,9 +72,9 @@ public sealed class OllamaChatService : IChatService
                 return ChatResult.Failure(error);
             }
 
-            await using var body = await response.Content.ReadAsStreamAsync(token).ConfigureAwait(false);
-            var output = await JsonSerializer.DeserializeAsync<OllamaChatResponseDto>(
-                body, cancellationToken: token).ConfigureAwait(false);
+            var body = await BoundedJsonBody.ReadAsync(response.Content, BoundedJsonBody.ChatLimit, token)
+                .ConfigureAwait(false);
+            var output = JsonSerializer.Deserialize<OllamaChatResponseDto>(body);
             token.ThrowIfCancellationRequested();
 
             var message = output?.Message;
@@ -98,7 +98,7 @@ public sealed class OllamaChatService : IChatService
         {
             return ChatResult.Failure(ChatError.Timeout);
         }
-        catch (JsonException)
+        catch (Exception error) when (error is JsonException or InvalidDataException)
         {
             return ChatResult.Failure(ChatError.InvalidResponse);
         }
@@ -130,9 +130,9 @@ public sealed class OllamaChatService : IChatService
         // indication and discard the provider's text instead of exposing it to the caller.
         try
         {
-            await using var body = await response.Content.ReadAsStreamAsync(token).ConfigureAwait(false);
-            var error = await JsonSerializer.DeserializeAsync<OllamaErrorDto>(
-                body, cancellationToken: token).ConfigureAwait(false);
+            var body = await BoundedJsonBody.ReadAsync(response.Content, BoundedJsonBody.ErrorLimit, token)
+                .ConfigureAwait(false);
+            var error = JsonSerializer.Deserialize<OllamaErrorDto>(body);
             var detail = error?.Error;
             if (!string.IsNullOrWhiteSpace(detail) &&
                 detail.Contains("model", StringComparison.OrdinalIgnoreCase) &&
@@ -143,9 +143,9 @@ public sealed class OllamaChatService : IChatService
                 return ChatError.ModelNotFound;
             }
         }
-        catch (JsonException)
+        catch (Exception error) when (error is JsonException or InvalidDataException)
         {
-            // A non-JSON 404 is not evidence of a missing model.
+            // A non-JSON or oversized 404 is not evidence of a missing model.
         }
 
         return ChatError.ProviderRejected;

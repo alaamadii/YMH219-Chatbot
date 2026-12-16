@@ -138,3 +138,6 @@ flowchart LR
 
 ## Phase 06 optional features
 `ConversationArchive` validates model, system prompt and immutable committed pairs; manager exports/restores archives only while idle. `IConversationStore` is implemented by Infrastructure's `JsonConversationStore`. `IModelCatalog` is implemented by `OllamaModelCatalog` using the shared production HTTP client. App's `ChatSession.Options.cs` coordinates archive/catalog operations and settings; SettingsDialog only edits displayed values. MainForm exposes explicit confirmable actions via Options; no storage/HTTP parsing in the form. Compose store/catalog in Program. Busy file/catalog operations share session cancellation, cannot overlap Send or Clear. See [storage](CONVERSATION_STORAGE.md).
+
+## Phase 07 verification boundary
+Infrastructure's internal BoundedJsonBody reads capped byte arrays using the existing linked request token; JSON parsing stays in Infrastructure. The separate net10.0 Chatbot.LiveCheck console project depends only on Core and Infrastructure and composes their real services. It is built in CI, never automatically executed. The desktop architecture is unchanged.

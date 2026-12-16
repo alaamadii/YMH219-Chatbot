@@ -36,8 +36,9 @@ public sealed class OllamaModelCatalog : IModelCatalog
             if (!response.IsSuccessStatusCode)
                 return ModelCatalogResult.Failure(ChatError.ProviderRejected);
 
-            await using var stream = await response.Content.ReadAsStreamAsync(token).ConfigureAwait(false);
-            using var json = await JsonDocument.ParseAsync(stream, cancellationToken: token).ConfigureAwait(false);
+            var body = await BoundedJsonBody.ReadAsync(response.Content, BoundedJsonBody.CatalogLimit, token)
+                .ConfigureAwait(false);
+            using var json = JsonDocument.Parse(body);
             token.ThrowIfCancellationRequested();
 
             if (json.RootElement.ValueKind != JsonValueKind.Object ||
@@ -76,7 +77,7 @@ public sealed class OllamaModelCatalog : IModelCatalog
         {
             return ModelCatalogResult.Failure(ChatError.Timeout);
         }
-        catch (JsonException)
+        catch (Exception error) when (error is JsonException or InvalidDataException)
         {
             return ModelCatalogResult.Failure(ChatError.InvalidResponse);
         }

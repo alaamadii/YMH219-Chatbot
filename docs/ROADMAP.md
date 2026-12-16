@@ -7,8 +7,8 @@
 | 03 — Core | `feat/core-domain` | Message models, interfaces, context manager, validator | Merged — PR #3, Windows CI passed |
 | 04 — Ollama API | `feat/ollama-integration` | Real async POST, JSON parsing, error tests | Merged — PR #4, Windows CI passed; live test pending |
 | 05 — WinForms UI | `feat/chatbot-ui` | Send/receive, transcript, context, failure states | Merged — PR #5, Windows CI passed; live test pending |
-| 06 — Enhancements | `feat/conversation-history` | Optional persistence, system role, model choice, clear | Implemented on phase branch; CI/manual verification pending |
-| 07 — Quality | `fix/quality-and-testing` | CI, tests, Windows/manual checks, recovery | Not started |
+| 06 — Enhancements | `feat/conversation-history` | Optional persistence, system role, model choice, clear | Merged — PR #6, 142 automated cases passed; live test pending |
+| 07 — Quality | `fix/quality-and-testing` | CI, tests, Windows/manual checks, recovery | Implemented on phase branch; new CI/manual evidence pending |
 | 08 — Submission | `docs/final-submission` | Real screenshots, README, oral checklist, Classroom | Not started |
 
 ## Priorities and dependencies
@@ -48,3 +48,6 @@ PR #4 merged at `95bdb24a2cd72990af633935d1898bc1947b66c4`; [Windows CI run 4974
 
 ## Phase 06 progress
 PR #5 merged at `b25e0862d0640001d24d6a69e3def71768f37f55`; [Windows CI 49742524390](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49742524390) succeeded. Optional model discovery, settings and explicit one-slot persistence are implemented on Phase 06 branch with authored tests. Remaining phases prioritize final verification and submission. No live model, Windows GUI, student number or authentic screenshots have been supplied.
+
+## Phase 07 progress
+PR #6 merged and [Windows CI](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49743504187) succeeded (142 cases). Phase 07 adds bounded JSON, regression tests, opt-in real C# diagnostic and manual checklist. Phase 08 is gated on actual screenshots, student number, current CI and runtime evidence.

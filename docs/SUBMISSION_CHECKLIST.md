@@ -84,6 +84,13 @@ Final functional checks remain open until live evidence is observed.
 - [x] Optional model catalog, prompt settings, clear and explicit versioned archive features authored.
 - [x] Synthetic automated cases for archive, model discovery and presentation state authored.
 - [x] User-facing local plaintext storage warnings and ignore rules.
-- [ ] Phase 06 Windows CI passes and PR reviewed/merged.
+- [x] Phase 06 Windows CI passes and PR reviewed/merged ([run](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49743504187)).
 - [ ] Real Windows optional features verified in addition to mandatory chat/context/error behavior.
 - [ ] Authentic screenshots and student number received. No classroom submission performed.
+
+## Phase 07 quality gate
+- [x] Verified baseline: 142 passing automated cases, 0 build warnings/errors.
+- [x] Response caps, regression coverage, strict CI and real diagnostic authored.
+- [ ] Phase 07 CI passes and PR reviewed/merged.
+- [ ] [Manual acceptance](MANUAL_ACCEPTANCE.md) actually executed; live model, GUI, context and recovery evidence recorded.
+- [ ] Student number and at least two authentic screenshots added in Phase 08.
