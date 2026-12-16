@@ -53,3 +53,8 @@
 - Added bounded JSON reader used by chat, tags and 404 classification; reject oversize without logging or truncation. Six new regression cases; CI treats build warnings as errors.
 - Added optional live diagnostic that uses production transport and sends two synthetic prompts only on explicit confirmation; no test double, no automatic pull, no automated live inference.
 - Updated documentation and acceptance matrix; local .NET SDK, Windows GUI and Ollama unavailable, so new CI and runtime evidence remain outstanding.
+
+## Phase 07 verification and Phase 08 final documentation
+- PR #7 merged at `a8fdcfecd77aef641de65050f345230de0b295c5`. Verified [PR CI](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49744345343) and [main CI](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49745023956): 148 tests passed, zero build warnings/errors/failures/skips.
+- Reviewed tracked source and documentation, prepared final README with confirmed author name, final report, oral guide, screenshot instructions and updated acceptance/checklist/roadmap.
+- No source code changed in Phase 08. The actual screenshots and real model/GUI evidence will be collected locally by the student. Student number omitted by request; instructor criterion remains unresolved. No Classroom submission claimed.

@@ -107,3 +107,7 @@
 ## ADR-020 — Opt-in live diagnostic and strict build
 **Decision:** Build a separate console diagnostic using production adapter and Core, explicitly opt in with --confirm-local, never run it in ordinary tests. Require warning-free Release build.
 **Consequence:** Students can distinguish model connectivity/recall from UI behavior. Actual live GUI and screenshot evidence remains required.
+
+## ADR-021 — Evidence-driven final submission
+**Decision:** Keep final documentation changes separate from source behavior; record verified CI logs, leave runtime and screenshot evidence incomplete until observed on a Windows machine. Author name confirmed as ALAA K M MADI; omit student number at author request without marking the instructor criterion passed.
+**Consequence:** The repository documents the actual state honestly. Student must complete real model/UI verification, genuine screenshots and Classroom delivery; the student-number omission should be resolved with the instructor.

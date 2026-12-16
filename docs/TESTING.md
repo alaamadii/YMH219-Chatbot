@@ -8,7 +8,7 @@ Windows 11 (build 22631), .NET SDK 10.0.402, Windows desktop runtime 10.0.13, Ol
 
 The opt-in `Chatbot.LiveCheck` exited 0: two actual replies, four committed messages and synthetic-code context recall. In the WinForms UI, the model answered an encapsulation question and replied `Encapsulation` to a follow-up. Stopping Ollama caused a friendly offline error with the two successful turns unchanged and the new draft preserved. Restarting Ollama and retrying produced a third assistant reply, with three user and three assistant turns. See [manual acceptance](MANUAL_ACCEPTANCE.md) and the two genuine captures in `screenshots/`. Other manual matrix cases remain unverified.
 
-> Current verified baseline: Phase 06, 142 passing automated cases. Earlier phase-specific pending statements below are historical.
+> Current verified baseline: Phase 07, 148 passing automated cases on PR and merged main. Earlier phase-specific pending statements below are historical.
 
 ## Deterministic automated tests (no real Ollama in CI)
 | ID | Scenario | Expected result |
@@ -149,3 +149,6 @@ Manual checks: with cloud-disabled Ollama, fetch installed model tags, select on
 
 ## Phase 06 verified and Phase 07 regression coverage
 [Windows CI run 49743504187](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49743504187) passed 142 cases (21 App, 46 Core, 75 Infrastructure), build 0 warnings/errors. Phase 07 adds six test cases in `OllamaResponseBoundsTests.cs`: declared oversized chat, actual oversized chat with absent or misleading length, exact-limit valid body, oversized catalog and oversized 404. Existing timeout and cancellation tests remain. CI builds with -warnaserror. New results pending. The opt-in CLI and [manual acceptance matrix](MANUAL_ACCEPTANCE.md) require a real configured runtime and user observation.
+
+## Phase 07 verified results and Phase 08
+The actual [PR #7 CI](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49744345343) and [merged main CI](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49745023956) succeeded. Both ran all 148 test cases (21 App, 46 Core, 81 Infrastructure), no failures/skips and zero build warnings/errors, .NET SDK 10.0.405. The six new response-limit cases passed. Phase 08 is documentation and evidence collection; its own CI remains to be observed. The external live-model diagnostic and manual Windows matrix are not run in CI and remain open.

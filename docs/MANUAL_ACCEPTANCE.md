@@ -30,10 +30,10 @@ The live check uses the real C# transport, model catalog and conversation manage
 ## Acceptance matrix
 | ID | Action | Expected observation | Actual / status |
 |---|---|---|---|
-| M01 | Launch app | Empty transcript, default model, no crash | Not run |
-| M02 | Send â€œMy study topic is encapsulation. Explain briefly.â€‌ | Actual assistant reply; pending state ends | Not run |
-| M03 | Ask â€œWhich topic did I mention?â€‌ | Real reply demonstrates context | Not run |
-| M04 | Stop Ollama normally, send again, restart and retry | Friendly error, draft/history retained, retry succeeds without duplicate turn | Not run |
+| M01 | Launch app | Empty transcript, default model, no crash | Passed on 16 December 2026 |
+| M02 | Send â€œMy study topic is encapsulation. Explain briefly.â€‌ | Actual assistant reply; pending state ends | Passed on 16 December 2026 |
+| M03 | Ask â€œWhich topic did I mention?â€‌ | Real reply demonstrates context | Passed on 16 December 2026 |
+| M04 | Stop Ollama normally, send again, restart and retry | Friendly error, draft/history retained, retry succeeds without duplicate turn | Passed on 16 December 2026 |
 | M05 | Cancel a pending reply | No stale/fake reply; preserved draft | Not run |
 | M06 | Confirm Clear with an active or completed chat | No prior committed context or ghost reply | Not run |
 | M07 | Resize window, Enter/Shift+Enter, copy text, try Turkish/Arabic input | Readable UI, controls and text behave correctly | Not run |
@@ -43,4 +43,4 @@ The live check uses the real C# transport, model catalog and conversation manage
 | M11 | Close during request | Normal close/cancellation, no crash | Not run |
 
 ## Submission evidence
-Capture at least two genuine screenshots of the running Windows app: one actual conversation with assistant response and one follow-up or offline error/recovery. Use non-sensitive example text, no secrets or private data. Put screenshots under `docs/screenshots/`, link in README only after files exist, and record filename, scenario, commit and date. Provide verified student number. No fabricated images or model output.
+Capture at least two genuine screenshots of the running Windows app: one actual conversation with assistant response and one follow-up or offline error/recovery. Use non-sensitive example text, no secrets or private data. Put screenshots under `docs/screenshots/`, link in README only after files exist, and record filename, scenario, commit and date. The handout requests the student number; it is intentionally omitted from README at the author's direction. No fabricated images or model output.
