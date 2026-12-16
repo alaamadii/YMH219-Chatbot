@@ -1,6 +1,6 @@
 # Software Architecture
 
-> Planned design — no application code exists in Phase 01.
+> Original design recorded in Phase 01; the Phase 02 project scaffold is now present. Future chatbot functionality remains planned.
 
 ## Overview
 Small layered design: a WinForms presentation project, an independent domain/application project, and a provider/persistence implementation project. Dependencies point toward Core. Keep classes understandable to a YMH219 student.
@@ -73,3 +73,24 @@ Use cancellation, a finite timeout appropriate to slow local inference, friendly
 
 ## Alternatives
 A single WinForms project reduces files but harms independent tests and encapsulation. Heavy dependency injection, event bus or database unnecessary for course. Streaming optional only after basic non-streaming API reliably works.
+
+## Phase 02 implemented solution
+- `Chatbot.slnx` lists five projects.
+- `Chatbot.App` uses `net10.0-windows` and `UseWindowsForms`; references Core and Infrastructure.
+- `Chatbot.Core` uses `net10.0` with only an assembly marker at initialization; no UI or provider dependency.
+- `Chatbot.Infrastructure` uses `net10.0`, references Core, and currently has only an assembly marker.
+- `Chatbot.Core.Tests` and `Chatbot.Infrastructure.Tests` use xUnit and reference their respective library.
+- `Program.cs` calls `ApplicationConfiguration.Initialize()` then runs `MainForm`; designer contains an explanatory initialization screen. No chat functionality, context or Ollama HTTP code yet.
+- Windows CI restores, builds in Release and runs tests. Actual success is not established until GitHub Actions completes.
+
+```mermaid
+flowchart TD
+  APP[Chatbot.App WinForms] --> CORE[Chatbot.Core]
+  APP --> INFRA[Chatbot.Infrastructure]
+  INFRA --> CORE
+  CT[Chatbot.Core.Tests] --> CORE
+  IT[Chatbot.Infrastructure.Tests] --> INFRA
+```
+
+## Architecture gate
+The Core assembly must never reference WinForms or Infrastructure, and Infrastructure must never reference App. Current smoke tests inspect assembly references, which supplement but do not replace project reference review.

@@ -1,6 +1,6 @@
 # User Guide — Planned
 
-> Application and Ollama integration are **not implemented** during Phase 01.
+> The Phase 02 application shell has been scaffolded, but Ollama integration and chat features are **not implemented**.
 
 ## Prerequisites
 - Windows with a compatible .NET desktop SDK/runtime (version to verify).
@@ -10,8 +10,8 @@
 
 ## Planned setup
 ```powershell
-git clone https://github.com/alaamadii/YMH219-AI-Chatbot.git
-cd YMH219-AI-Chatbot
+git clone https://github.com/alaamadii/YMH219-Chatbot.git
+cd YMH219-Chatbot
 dotnet --info
 dotnet restore Chatbot.slnx
 dotnet build Chatbot.slnx -c Release
@@ -30,4 +30,7 @@ Model tag and available storage/RAM need verification. `ollama list` must show t
 Enter message, Send, view actual reply; then ask follow-up using retained context. On errors check status, keep draft and retry. Optional settings allow model/role and optional history save, if implemented.
 
 ## Limitations
-No app exists yet. Model installation is not automatic. Local inference performance depends on machine. Chats are in-memory until optional persistence is developed. No cloud deployment or guarantee of model correctness.
+Only a WinForms initialization shell exists; model installation is not automatic. Local inference performance depends on machine. Chats are in-memory until optional persistence is developed. No cloud deployment or guarantee of model correctness.
+
+## Phase 02 expected startup
+On Windows with a compatible .NET 10 SDK: clone the renamed repository, `dotnet restore Chatbot.slnx`, `dotnet build Chatbot.slnx -c Release`, `dotnet test Chatbot.slnx -c Release`, then `dotnet run --project src/Chatbot.App`. A minimal informational window should appear; it does **not** send messages. These commands have not been executed locally and need actual Windows verification.

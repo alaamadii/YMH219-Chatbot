@@ -62,4 +62,7 @@ Based on the professor's three-page **LLM ile Sohbet Botu (Chatbot)** handout, d
 - TC-11: README, screenshots, .gitignore, Git history and source verified.
 
 ## Submission caveat
-The professor specifically names repository **`YMH219-Chatbot`**. Current repository **`YMH219-AI-Chatbot`** differs. Ask student to resolve before final submission; do not assume names are equivalent.
+The professor names **`YMH219-Chatbot`**, and the repository now uses that exact name.
+
+## Phase 02 requirements status
+NFR-01: C# and Windows Forms project structure now exists, but successful Windows compilation and launch require CI/manual verification. NFR-03: generated build directories were already ignored in Phase 01. FR-01 through FR-19 remain unimplemented, including real chat, context and API integration. No user-facing functionality is accepted based only on project scaffolding.

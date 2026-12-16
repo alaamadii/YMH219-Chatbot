@@ -14,7 +14,10 @@
 | UI frozen | Await HTTP without synchronous blocking | Use `async/await`, avoid `.Wait()` |
 | History reset on restart | In-memory MVP | File save optional only if implemented |
 | Screenshots missing | README references only real captures | Take >=2 from running application |
-| GitHub name mismatched | Assignment requires `YMH219-Chatbot` | Confirm instructor or rename with approval |
+| Repository link broken after rename | Repository now uses `YMH219-Chatbot` | Update clone remotes and bookmarked URLs |
 
 ## Troubleshooting evidence
 Capture safe errors (type/status only), OS/version, reproduction steps and sanitized fake input. Do not paste secret keys or private messages into logs, commits or public issues.
+
+## Phase 02 build issues
+Verify `dotnet --list-sdks` resolves stable 10.0 SDK, Windows Forms workload and NuGet restore. Use `dotnet restore Chatbot.slnx` before release build; inspect the first actual build error instead of guessing. On non-Windows hosts cross-targeting may compile but cannot run the Windows GUI. Check the PR's Windows GitHub Actions logs for actual results.
