@@ -43,3 +43,5 @@ Phase 02 CI run 49729407722 completed successfully. Phase 03 requires no new run
 The Phase 04 adapter uses `System.Net.Http`, `System.Net.Http.Json`, `System.Text.Json`, linked cancellation tokens and `HttpMessageHandler` test doubles. Default local model tag was checked against the official library, but the model is not installed or live-tested here.
 
 Phase 05 uses native WinForms TableLayoutPanel, RichTextBox, TextBox, Button, Label and ProgressBar with no additional runtime packages. `Chatbot.App.Tests` is a sixth solution project targeting net10.0-windows using the existing xUnit versions. Manual visual and model verification still required.
+
+Phase 06 requires no new NuGet dependencies. Uses standard .NET System.Text.Json and asynchronous FileStream for versioned JSON, existing HttpClient for GET /api/tags, native ComboBox/ContextMenuStrip for optional configuration. Phase 05 Windows CI passed; Phase 06 CI and manual verification are pending.

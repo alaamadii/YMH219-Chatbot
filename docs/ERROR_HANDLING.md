@@ -34,3 +34,6 @@ The actual adapter returns `Unreachable` for HTTP transport or I/O failure, `Tim
 
 ## Phase 05 visible feedback
 `ChatErrorText.For` maps every typed error to clear retry guidance without raw provider text. `ChatSession` preserves the draft on a failed/cancelled send, removes pending display and re-enables Send once the request settles; success clears the draft and shows the committed response. Cancel and clear do not fabricate an assistant turn. UI uses status text plus colors and marquee activity; no assumed online indicator.
+
+## Phase 06 options errors
+Model catalog failure leaves current model configured, not verified; no invented choices. Empty catalog is valid. Busy utility operations block overlapping Send/Clear. Archive failures (missing, invalid/oversize, access denied, I/O, cancellation) yield sanitized status. Invalid or cancelled load does not erase current history/draft; completed save/delete is not undone by late cancellation.

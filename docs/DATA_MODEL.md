@@ -46,3 +46,10 @@ Define `OllamaChatRequestDto`, `OllamaMessageDto`, `OllamaChatResponseDto` only 
 
 ## Phase 04 actual provider DTOs
 Internal `OllamaChatRequestDto` has explicit JSON keys `model`, `messages`, `stream`; each `OllamaMessageDto` maps `role` and `content`. `OllamaChatResponseDto` parses `message`, nullable `done` and optional `error`; missing completion remains distinguishable from true. `OllamaErrorDto` reads 404 error text only for classification. Nothing is logged or persisted. DTOs are Infrastructure-only; `ChatResult` still represents a single valid assistant message or typed failure.
+
+## Phase 06 archive and model contracts
+- `ConversationArchive(model, systemPrompt, messages)`: immutable copy of committed pairs; optional prompt max 4,000 UTF-16 code units. Archive's model tag is trimmed, nonblank, <=256 characters, no internal whitespace/control, obvious cloud suffixes excluded.
+- `ConversationManager.CreateArchive(model)` and `Restore(archive)`: idle-only; restore gets new runtime identity and adopts settings/history atomically.
+- `IConversationStore`: explicit async save/load/delete methods; no implicit storage.
+- `IModelCatalog.ListAsync`: read-only sorted distinct supported names or typed error; empty successful list distinct from failure.
+- Version 1 JSON archive schema: see [CONVERSATION_STORAGE.md](CONVERSATION_STORAGE.md); size limit 4 MiB. Invalid data never mutates current conversation.

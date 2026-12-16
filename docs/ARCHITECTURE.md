@@ -135,3 +135,6 @@ flowchart LR
   C --> L["Local Ollama"]
 ```
 `ChatSession` has UI-thread-owned presentation state and cancellation token lifetime, while `ConversationManager` owns immutable committed history. `MainForm` renders the transcript/pending draft, input controls and status, handles keyboard/mouse events and confirm-clear/close behavior. `ChatErrorText` maps typed errors to actionable messages. `Program` owns transport and form lifetime. No HTTP or JSON in UI; no test-service composition in production. A sixth project (`Chatbot.App.Tests`, net10.0-windows) tests the session state without constructing WinForms controls.
+
+## Phase 06 optional features
+`ConversationArchive` validates model, system prompt and immutable committed pairs; manager exports/restores archives only while idle. `IConversationStore` is implemented by Infrastructure's `JsonConversationStore`. `IModelCatalog` is implemented by `OllamaModelCatalog` using the shared production HTTP client. App's `ChatSession.Options.cs` coordinates archive/catalog operations and settings; SettingsDialog only edits displayed values. MainForm exposes explicit confirmable actions via Options; no storage/HTTP parsing in the form. Compose store/catalog in Program. Busy file/catalog operations share session cancellation, cannot overlap Send or Clear. See [storage](CONVERSATION_STORAGE.md).

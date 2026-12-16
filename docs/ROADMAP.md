@@ -6,8 +6,8 @@
 | 02 — Initialization | `chore/initialize-project` | Five .NET projects, WinForms shell, CI/test framework | Merged — PR #2, Windows CI passed |
 | 03 — Core | `feat/core-domain` | Message models, interfaces, context manager, validator | Merged — PR #3, Windows CI passed |
 | 04 — Ollama API | `feat/ollama-integration` | Real async POST, JSON parsing, error tests | Merged — PR #4, Windows CI passed; live test pending |
-| 05 — WinForms UI | `feat/chatbot-ui` | Send/receive, transcript, context, failure states | Implemented on phase branch; CI and manual live test pending |
-| 06 — Enhancements | `feat/conversation-history` | Optional persistence, system role, model choice, clear | Not started |
+| 05 — WinForms UI | `feat/chatbot-ui` | Send/receive, transcript, context, failure states | Merged — PR #5, Windows CI passed; live test pending |
+| 06 — Enhancements | `feat/conversation-history` | Optional persistence, system role, model choice, clear | Implemented on phase branch; CI/manual verification pending |
 | 07 — Quality | `fix/quality-and-testing` | CI, tests, Windows/manual checks, recovery | Not started |
 | 08 — Submission | `docs/final-submission` | Real screenshots, README, oral checklist, Classroom | Not started |
 
@@ -45,3 +45,6 @@ PR #3 merged at `1369af19a53c63ba1c73fcc8415b6df85dd138b0`; [Windows CI run 4973
 
 ## Phase 05 progress
 PR #4 merged at `95bdb24a2cd72990af633935d1898bc1947b66c4`; [Windows CI run 49741470541](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49741470541) succeeded. Real service composition, native WinForms transcript/composer, pending status, cancellation, clear and error/retry state now implemented. App presentation-state tests authored. No Windows UI or real Ollama model available in this workspace; manual launch and live demo remain mandatory. Optional Phase 06 items should not delay mandatory verification.
+
+## Phase 06 progress
+PR #5 merged at `b25e0862d0640001d24d6a69e3def71768f37f55`; [Windows CI 49742524390](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49742524390) succeeded. Optional model discovery, settings and explicit one-slot persistence are implemented on Phase 06 branch with authored tests. Remaining phases prioritize final verification and submission. No live model, Windows GUI, student number or authentic screenshots have been supplied.

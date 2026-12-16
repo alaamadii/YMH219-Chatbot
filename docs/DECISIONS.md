@@ -91,3 +91,11 @@
 ## ADR-016 — Draft recovery, clear and close lifecycle
 **Decision:** Disable conflicting Send/edit while waiting, show pending user message without committing it, preserve draft on error/cancel, and clear it only on success or explicit confirmed clear. Clear invalidates Core and cancels the provider; UI waits until old work settles. Normal close defers until cancellation settles; OS shutdown is not blocked.  
 **Consequence:** No ghost assistant responses or duplicate context; the user may briefly wait while cancellation unwinds. Fixed model and in-memory transcript keep MVP scope small.
+
+## ADR-017 — Explicit one-slot JSON persistence
+**Decision:** Opt-in save/overwrite/load/delete in LocalAppData; versioned schema, 4 MiB limit, immutable validated archive and same-directory temporary replacement. No automatic load/save, no pending draft or provider credentials persisted.
+**Consequence:** Simple classroom scope, plaintext data and ordinary deletion only. Invalid files do not mutate live history; user must review loaded settings.
+
+## ADR-018 — Model and prompt configuration
+**Decision:** Discover names from Ollama GET /api/tags, filter obvious cloud/remote names, retain current if discovery unavailable. No arbitrary manual model entry or automatic download. Changing model/system prompt starts new conversation after confirmation. Limit prompt to 4,000 UTF-16 units. 
+**Consequence:** No mixed-configuration transcript; discovery does not establish chat capability or guarantee offline inference. User must disable server cloud features.

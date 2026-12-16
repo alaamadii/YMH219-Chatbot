@@ -122,3 +122,19 @@ The App test project targets net10.0-windows and is included in the existing Win
 | Screenshots | At least two genuine Windows captures of real conversation/error state |
 
 Record actual observed outcome, OS/SDK/model version and any faults; no pass inferred from code or CI.
+
+## Phase 05 verified evidence
+[Windows CI 49742524390](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49742524390) succeeded for commit `9a042f450191cd1ec696b1a7956bced0dcae7f5c` before PR #5 merged.
+
+## Phase 06 optional features
+31 new authored fact/theory cases (not a pass count):
+| Tests | Coverage |
+|---|---|
+| ConversationArchiveTests | Pair/role/model/prompt validation, immutable copy, restored context and idle guard |
+| JsonConversationStoreTests | Unicode/schema round-trip, replace/cancel, invalid/oversize, delete isolation |
+| OllamaModelCatalogTests | GET path, filtered/deduplicated names, empty, malformed, network/cancel behavior |
+| ChatSessionOptionsTests | Discovered selection/reset, save/load/delete, failed load preserves state, cancel blocks overlap |
+
+No genuine user data; temporary directories cleaned by tests, fake HTTP handlers only. Phase 06 CI pending, no local SDK. Run `dotnet test Chatbot.slnx --configuration Release` on Windows.
+
+Manual checks: with cloud-disabled Ollama, fetch installed model tags, select one and send actual request; change system prompt and verify it influences a real response; explicitly save sample conversation, restart and load, send follow-up; clear current chat, load saved copy, delete saved copy; verify corrupt/missing file recovery without current-state loss. Use only synthetic study text. Capture genuine screenshots during final Windows demonstration.

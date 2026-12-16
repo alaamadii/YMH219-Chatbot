@@ -47,3 +47,6 @@ The actual Ollama adapter now POSTs ordered messages and parses completed replie
 
 ## Phase 05 implementation boundary
 Native WinForms interface and production composition now connect the actual local provider through Core. The App shows current transcript, pending input, status, progress, cancellation and clear; failed requests preserve drafts. Prior Windows CI passed but Phase 05 and actual live GUI are not yet verified.
+
+## Phase 06 implementation boundary
+Optional model selection, prompt customization and explicit local JSON history are implemented. The application remains educational, local-only by configuration, no automatic persistence, no server deployment. Prior CI passed; actual Windows and live model verification plus screenshots are still mandatory.

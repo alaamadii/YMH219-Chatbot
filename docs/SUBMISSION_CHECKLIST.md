@@ -75,7 +75,15 @@ Do not treat synthetic fixtures or direct API runtime checks as evidence of a fu
 - [x] Real provider wired into Windows Forms composition root.
 - [x] Transcript, composer, status, pending message, cancellation, clear confirmation and retry authored.
 - [x] App presentation-state tests authored and added to solution.
-- [ ] Phase 05 Windows CI passes and PR reviewed/merged.
+- [x] Phase 05 Windows CI passed and PR #5 merged ([run](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49742524390)).
 - [ ] Actual Windows launch, real LLM reply and follow-up, offline recovery and UI accessibility/resize checks.
 - [ ] Two genuine screenshots, student number and final submission evidence.
 Final functional checks remain open until live evidence is observed.
+
+## Phase 06 verification status
+- [x] Optional model catalog, prompt settings, clear and explicit versioned archive features authored.
+- [x] Synthetic automated cases for archive, model discovery and presentation state authored.
+- [x] User-facing local plaintext storage warnings and ignore rules.
+- [ ] Phase 06 Windows CI passes and PR reviewed/merged.
+- [ ] Real Windows optional features verified in addition to mandatory chat/context/error behavior.
+- [ ] Authentic screenshots and student number received. No classroom submission performed.
