@@ -51,7 +51,14 @@ No screenshots, model output, CI successes or classroom submission have been ver
 - [x] Five-project .NET 10/Windows Forms solution scaffold prepared.
 - [x] Four architecture smoke test methods authored.
 - [x] Windows CI workflow configured.
-- [ ] NuGet restore, Release build and automated tests actually pass on CI.
+- [x] Phase 02 NuGet restore, Release build and automated tests passed on [Windows CI](https://github.com/alaamadii/YMH219-Chatbot/actions/runs/49729407722).
 - [ ] Windows application launched and observed manually.
 - [ ] Real model conversation, follow-up context, offline handling and screenshots (later phases).
 These are implementation-preparation checks, not final-assignment completion evidence.
+
+## Phase 03 verification status
+- [x] Immutable role-based messages, ordered in-memory history and async service contract authored.
+- [x] Core tests authored for validation, context, retry, cancellation and stale responses.
+- [ ] Phase 03 Windows CI passes and PR reviewed/merged.
+- [ ] Actual model HTTP payload, WinForms transcript, user-visible errors, live demonstration and screenshots (later phases).
+Do not check the final functional acceptance boxes until real provider and UI evidence exists.

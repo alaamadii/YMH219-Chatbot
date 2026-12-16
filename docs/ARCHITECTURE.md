@@ -1,6 +1,6 @@
 # Software Architecture
 
-> Original design recorded in Phase 01; the Phase 02 project scaffold is now present. Future chatbot functionality remains planned.
+> Phase 03 implements the Core layer on the merged Phase 02 scaffold. Provider and UI interactions remain planned.
 
 ## Overview
 Small layered design: a WinForms presentation project, an independent domain/application project, and a provider/persistence implementation project. Dependencies point toward Core. Keep classes understandable to a YMH219 student.
@@ -66,7 +66,7 @@ stateDiagram-v2
 ```
 
 ## Consistency rule
-Choose and document exactly when the user message is appended (before sending or after success). Recommended: show it as a pending UI message, persist it with the assistant turn on success; errors should preserve the typed text for retry and must not create duplicate user turns. Service receives a complete ordered snapshot. Implement/test this in Core.
+Implemented: only commit user and assistant together after a valid successful service result. The future UI shows the draft as pending and preserves it on error. The service receives an immutable ordered snapshot. Core handles cancellation, busy requests and stale results after clearing; no provider or UI dependencies.
 
 ## Failure and privacy boundaries
 Use cancellation, a finite timeout appropriate to slow local inference, friendly error categories (unreachable, missing model, timeout, bad JSON, cancellation), no fake success. No secret or raw chat logs in code or CI. Chat content is sent to configured endpoint only after a user clicks Send; default should be loopback.
@@ -94,3 +94,16 @@ flowchart TD
 
 ## Architecture gate
 The Core assembly must never reference WinForms or Infrastructure, and Infrastructure must never reference App. Current smoke tests inspect assembly references, which supplement but do not replace project reference review.
+
+## Phase 03 implemented Core
+```mermaid
+flowchart LR
+  Caller["Future WinForms caller"] --> M["ConversationManager"]
+  M --> V["MessageValidator"]
+  M --> C["Conversation snapshot"]
+  C --> CM["ChatMessage / MessageRole"]
+  M --> S["IChatService"]
+  S --> R["ChatResult / ChatError"]
+  Future["Future Ollama adapter"] -. implements .-> S
+```
+The manager is an asynchronous orchestration class, not an HTTP client. It snapshots and updates state under a lock but awaits provider I/O outside the lock. Read-only collections contain immutable messages. A request identity prevents old completions from affecting a reset conversation. The App must cancel provider I/O when clearing/closing and guard its own UI lifecycle. Provider exceptions that escape classification are sanitized to `Unexpected`; no raw message or exception is logged. Core domain is covered by independent synthetic-service tests. Architecture smoke tests remain unchanged.

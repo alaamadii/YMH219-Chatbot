@@ -32,3 +32,6 @@ Build an educational C#/.NET Windows Forms LLM chatbot with real model integrati
 
 ## Phase 02 implementation baseline
 The solution contains Chatbot.App, Chatbot.Core, Chatbot.Infrastructure, Chatbot.Core.Tests, and Chatbot.Infrastructure.Tests. Do not represent the initial WinForms shell as a working LLM chat. Check GitHub Actions before claiming build/test success.
+
+## Phase 03 Core baseline
+`Chatbot.Core` now owns immutable message/result/conversation types, `IChatService`, validation and `ConversationManager`. Keep the service signature and typed failures consistent with `docs/DATA_MODEL.md`. Commit user/assistant pairs only on success; `Clear()` invalidates old requests but the App must cancel its own token to stop provider I/O. Do not replace real model integration with the synthetic test service. Phase 02 CI run 49729407722 passed; Phase 03 needs independent verification.

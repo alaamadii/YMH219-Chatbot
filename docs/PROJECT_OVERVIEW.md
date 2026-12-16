@@ -38,3 +38,6 @@ With Ollama running and a model available: start the application, send a simple 
 
 ## Phase 02 implementation boundary
 The .NET 10 solution and minimal Windows Forms shell are scaffolded. An initial screen is not a real chatbot: conversation logic, Ollama connectivity and authentic screenshots remain future work. The repository was renamed to exactly match the instructor-specified name.
+
+## Phase 03 implementation boundary
+The Core layer now provides role-based immutable messages, in-memory conversation snapshots, validated async sending through `IChatService` and failure-safe state. The Phase 02 Windows CI passed. Real HTTP/model integration, WinForms chat controls and screenshots are still outstanding.

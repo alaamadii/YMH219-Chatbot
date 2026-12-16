@@ -1,7 +1,7 @@
 # Software Requirements Specification
 
 ## Authority and status
-Based on the professor's three-page **LLM ile Sohbet Botu (Chatbot)** handout, dated by deadline **20.12.26**. All requirements below are **planned**, not implemented. Distinguish **Required**, **Optional**, and **Engineering recommendation**.
+Based on the professor's three-page **LLM ile Sohbet Botu (Chatbot)** handout, dated by deadline **20.12.26**. The table describes intended final requirements. Implementation and verification status are recorded below. Distinguish **Required**, **Optional**, and **Engineering recommendation**.
 
 ## Functional requirements
 | ID | Type | Description | Acceptance evidence |
@@ -66,3 +66,17 @@ The professor names **`YMH219-Chatbot`**, and the repository now uses that exact
 
 ## Phase 02 requirements status
 NFR-01: C# and Windows Forms project structure now exists, but successful Windows compilation and launch require CI/manual verification. NFR-03: generated build directories were already ignored in Phase 01. FR-01 through FR-19 remain unimplemented, including real chat, context and API integration. No user-facing functionality is accepted based only on project scaffolding.
+
+## Phase 03 traceability
+| Requirement | Phase 03 evidence | Remaining |
+|---|---|---|
+| FR-03 | `Conversation.Messages` is an ordered read-only collection of committed message pairs | UI transcript |
+| FR-04 | `ConversationManager` passes full previous context + pending message to `IChatService`; synthetic service test verifies roles/text | Actual HTTP JSON mapping and live follow-up |
+| FR-06 | Core `IChatService` interface isolates provider from UI | Concrete Ollama service |
+| FR-08 | Async manager awaits provider outside state lock | WinForms event handlers and responsiveness test |
+| FR-10, FR-19 | Typed failures, intact history, retry and busy-state recovery | Adapter error categories and visible UI feedback |
+| FR-13, FR-16 | Optional system instruction and clear/reset supported at Core boundary | UI controls are optional, not yet implemented |
+| FR-17, FR-18 | Blank/oversized text and blank model guard, token forwarding, stale result rejection | UI cancellation wiring and provider cancellation |
+| NFR-01, NFR-08 | Phase 02 Windows CI succeeded; Phase 03 adds independent synthetic tests | Phase 03 execution, GUI and live model verification |
+
+All Phase 03 test claims are authored coverage until CI runs. No FR requiring actual UI/provider execution is marked accepted.
