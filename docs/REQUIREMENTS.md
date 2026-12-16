@@ -1,0 +1,65 @@
+# Software Requirements Specification
+
+## Authority and status
+Based on the professor's three-page **LLM ile Sohbet Botu (Chatbot)** handout, dated by deadline **20.12.26**. All requirements below are **planned**, not implemented. Distinguish **Required**, **Optional**, and **Engineering recommendation**.
+
+## Functional requirements
+| ID | Type | Description | Acceptance evidence |
+|---|---|---|---|
+| FR-01 | Required | User can enter and send a message | Real UI send action and visible user text |
+| FR-02 | Required | Bot reply appears in chat UI | Actual response from selected LLM |
+| FR-03 | Required | Conversation history stored in a collection | Ordered previous turns available in memory |
+| FR-04 | Required | Previous context is sent with subsequent requests | Fake HTTP payload test showing full ordered history |
+| FR-05 | Required | Supports a local tool such as Ollama or cloud API | Documented provider, operational live example |
+| FR-06 | Required | Chat service isolated from UI | Dedicated service class, no HTTP/JSON parsing inside form |
+| FR-07 | Required | HTTP POST with JSON request body | Fake HTTP request assertion |
+| FR-08 | Required | Async/await; no UI blocking | Responsive window during slow request |
+| FR-09 | Required | Serialize and deserialize JSON using System.Text.Json | Typed contract tests, actual response handling |
+| FR-10 | Required | Service/network errors handled without crashes | Offline and malformed-response tests, user feedback |
+| FR-11 | Required where cloud used | No embedded or committed API keys | Secret scan/code review |
+| FR-12 | Required | Educational, lawful, non-abusive use | README guidance and scope |
+| FR-13 | Optional | Custom system instructions / role | Configured role influences request payload |
+| FR-14 | Optional | Save and load conversation to file | Restart restores opt-in chat |
+| FR-15 | Optional | Select available model | Models discovered/selected accurately |
+| FR-16 | Optional | Clear conversation command | History and UI reset together |
+| FR-17 | Engineering | Validate blank or too-large messages | No requests sent for invalid messages |
+| FR-18 | Engineering | Cancel pending request safely | Old answer cannot corrupt a newer chat |
+| FR-19 | Engineering | Restore control state after failures | Retry possible without app restart |
+
+## Non-functional and delivery requirements
+| ID | Type | Requirement |
+|---|---|---|
+| NFR-01 | Required | C#/.NET application targeting Windows Forms and usable in Visual Studio |
+| NFR-02 | Required | Readable object-oriented design, isolated service, error control |
+| NFR-03 | Required | Include source files, ignore `bin/`, `obj/`, `.vs/` |
+| NFR-04 | Required | README: project summary, technology/NuGet, setup/run instructions, core features, >=2 genuine screenshots, limitations, student full name and number |
+| NFR-05 | Required | Meaningful commit history and publicly visible repository on GitHub |
+| NFR-06 | Required | Link GitHub profile on Classroom; submit before **20 December 2026** |
+| NFR-07 | Required | Brief oral explanation readiness |
+| NFR-08 | Engineering | Tests must not require a live LLM service |
+| NFR-09 | Engineering | No source text/credentials in diagnostic logs |
+| NFR-10 | Engineering | Explicit, documented local provider and installed model prerequisite |
+
+## Professor's scoring (100 points)
+- 40 — Running application and required functions.
+- 20 — Object-oriented design, code organization, error handling.
+- 10 — User interaction and feedback.
+- 15 — Git/GitHub meaningful commits and ignore rules.
+- 10 — README, screenshots, run explanation.
+- 5 — Explaining code during a short oral check.
+
+## Acceptance cases (planned)
+- TC-01: Send a message and display actual reply.
+- TC-02: Submit second message: HTTP payload includes previous user/assistant messages in correct order.
+- TC-03: Blank message prevented.
+- TC-04: Ollama unreachable shows helpful feedback without closing.
+- TC-05: Slow response does not freeze WinForms.
+- TC-06: Invalid or missing JSON produces error.
+- TC-07: HTTP 404 for absent model or wrong endpoint reported.
+- TC-08: Cancellation does not append an invented assistant reply.
+- TC-09: Unicode Turkish/Arabic exchange.
+- TC-10: Optionally save, reload, clear messages.
+- TC-11: README, screenshots, .gitignore, Git history and source verified.
+
+## Submission caveat
+The professor specifically names repository **`YMH219-Chatbot`**. Current repository **`YMH219-AI-Chatbot`** differs. Ask student to resolve before final submission; do not assume names are equivalent.
